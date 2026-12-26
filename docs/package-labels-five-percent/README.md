@@ -1,6 +1,6 @@
 # Package labels and 5% lower monthly prices
 
-Review branch: `feat/package-labels-five-percent`. This implements the owner's request to mention Essential, Business and Premium alongside relevant services and lower package prices by 5%. It is not deployed yet.
+Review branch: `feat/package-labels-five-percent`. This implements the owner's request to mention Essential, Business and Premium alongside relevant services and lower package prices by 5%. The owner approved deployment; [DEPLOYMENT.md](DEPLOYMENT.md) records the successful production rollout.
 
 | Package | Previous monthly fee | Revised monthly fee | Included transaction allowance |
 | --- | --- | --- | --- |

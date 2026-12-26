@@ -1,10 +1,12 @@
 """Package the built review site for opening locally without Node or a web server."""
 from pathlib import Path
 from urllib.parse import urlsplit,urlunsplit,unquote
-import base64,mimetypes,re,shutil,os
+import base64,mimetypes,re,shutil,os,sys
 ROOT=Path(__file__).resolve().parents[1]
 source=ROOT/'dist'
-output=ROOT/'docs/monthly-financial-health/offline-preview'
+review_dir=ROOT/(sys.argv[1] if len(sys.argv)>1 else 'docs/monthly-financial-health')
+review_dir.mkdir(parents=True,exist_ok=True)
+output=review_dir/'offline-preview'
 if output.exists():shutil.rmtree(output)
 shutil.copytree(source,output)
 def embed_css(css,css_file):
@@ -42,5 +44,5 @@ rendered=''.join(page.read_text() for page in output.rglob('*.html'))
 for name in ['finance-hero.png','founder.png']:
  path=output/name
  if path.exists() and name not in rendered:path.unlink()
-archive=shutil.make_archive(str(ROOT/'docs/monthly-financial-health/review-preview'),'zip',output)
+archive=shutil.make_archive(str(review_dir/'review-preview'),'zip',output)
 print(archive)

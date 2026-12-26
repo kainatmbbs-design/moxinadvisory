@@ -35,7 +35,7 @@ with sync_playwright() as p:
   assert m['label'] in page.locator('.dashboard-status').inner_text()
   assert f'£{expenses:,}' in page.locator('[data-expense-total]').inner_text()
   assert page.locator('[data-trend] circle').count()==(i+1)*2
-  if i==0:assert 'No earlier month' in page.locator('[data-previous-month]').inner_text()
+  if i==0:assert 'first month' in page.locator('[data-insight]').inner_text()
  page.locator('#report-month').select_option('5')
  assert '£200' in page.locator('[data-commentary]').inner_text()
  assert page.locator('[data-expenses] .expense-row').count()==5

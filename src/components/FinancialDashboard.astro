@@ -1,4 +1,5 @@
 ---
+import FinancialComparison from "./FinancialComparison.astro";
 import demo from "../data/financial-demo.json";
 import {
   demoMonths,
@@ -117,40 +118,7 @@ const metrics = [
           </p>
         </figure>
       </div>
-      <div class="comparison-heading">
-        <h3>Monthly comparison</h3>
-        <p>
-          Difference is selected month minus previous month or budget. A
-          positive difference is not always favourable.
-        </p>
-      </div>
-      <div
-        class="dashboard-table-wrap"
-        role="region"
-        aria-label="Monthly comparison, scroll horizontally on small screens"
-        tabindex="0"
-      >
-        <table class="financial-table">
-          <caption class="visually-hidden">
-            Selected month, previous month and budget comparison
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col">Measure</th>
-              <th scope="col" data-current-month>
-                {month.label}
-              </th>
-              <th scope="col" data-previous-month>
-                {demoMonths[selected - 1].label}
-              </th>
-              <th scope="col">Monthly change</th>
-              <th scope="col">Budget</th>
-              <th scope="col">vs budget</th>
-            </tr>
-          </thead>
-          <tbody data-comparison></tbody>
-        </table>
-      </div>
+      <FinancialComparison />
       <div class="dashboard-commentary">
         <article>
           <p class="eyebrow">MANAGEMENT COMMENTARY</p>

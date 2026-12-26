@@ -1,0 +1,181 @@
+---
+import { financialComparison, movementTone } from "../lib/financial-comparison";
+import { money, demoMonths } from "../lib/financial-demo";
+const report = financialComparison(demoMonths.length - 1);
+---
+
+<section
+  class="monthly-review"
+  aria-labelledby="monthly-review-heading"
+  data-monthly-review
+>
+  <div class="monthly-review-heading">
+    <div>
+      <p class="eyebrow">THE MONTH IN PERSPECTIVE</p>
+      <h3 id="monthly-review-heading">Your monthly performance review</h3>
+    </div>
+    <span class="comparison-period" data-review-month>
+      {report.month}
+    </span>
+  </div>
+  <div class="trading-insight">
+    <svg
+      width="29"
+      height="29"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      aria-hidden="true"
+    >
+      <path d="M3 19h18M5 15l4-5 5 3 5-8M15 5h4v4" />
+    </svg>
+    <div>
+      <h4 data-insight-title>{report.title}</h4>
+      <p data-insight>{report.insight}</p>
+    </div>
+  </div>
+  <div class="comparison-section-head">
+    <h4>Trading performance</h4>
+    <span>Compared with the previous month</span>
+  </div>
+  <table class="trading-table" role="table">
+    <caption class="visually-hidden">
+      Monthly trading performance. Selected month, previous month and monthly
+      movement.
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col" id="trading-measure">
+          Measure
+        </th>
+        <th scope="col" id="trading-current" data-current-month>
+          {report.month}
+        </th>
+        <th scope="col" id="trading-previous" data-previous-month>
+          {report.previous}
+        </th>
+        <th scope="col" id="trading-movement">
+          Movement
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {report.trading.map((row) => (
+        <tr
+          data-trading-row={row.key}
+          class:list={{ "profit-total": row.key === "operating-profit" }}
+        >
+          <th scope="row" id={`trading-${row.key}`}>
+            {row.label}
+            {row.key === "operating-profit" && (
+              <span class="profit-definition">Before interest and tax</span>
+            )}
+          </th>
+          <td
+            headers={`trading-${row.key} trading-current`}
+            data-label={report.month}
+          >
+            <strong data-row-current>{money(row.value)}</strong>
+          </td>
+          <td
+            headers={`trading-${row.key} trading-previous`}
+            data-label={report.previous}
+          >
+            <span data-row-previous>
+              {row.previous === undefined ? "—" : money(row.previous)}
+            </span>
+          </td>
+          <td
+            headers={`trading-${row.key} trading-movement`}
+            data-label="Movement"
+          >
+            <span
+              class={`trading-movement tone-${movementTone(row.key, row.movement.delta)}`}
+              data-row-movement
+            >
+              <strong data-row-change>{row.movement.amount}</strong>
+              <small data-row-percentage>{row.movement.percentage}</small>
+            </span>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="comparison-footnote">
+    Movements show the change from the previous month. Higher spending may
+    reflect business activity and should be reviewed in context.
+  </p>
+  <div class="review-secondary-grid">
+    <section
+      class="working-capital-panel"
+      aria-labelledby="cash-review-heading"
+    >
+      <div class="comparison-section-head">
+        <h4 id="cash-review-heading">Cash & working capital</h4>
+      </div>
+      <p class="review-panel-intro">
+        Month-end balances. These movements are shown neutrally: unpaid invoices
+        are not cash.
+      </p>
+      <dl class="balance-list">
+        {report.balances.map((row) => (
+          <div data-balance-row={row.key}>
+            <dt class="balance-label">
+              {row.label}
+              <span>{row.note}</span>
+            </dt>
+            <dd class="balance-values">
+              <strong data-balance-current>{money(row.value)}</strong>
+              <span data-balance-change>
+                {row.movement.amount} <small>{row.movement.percentage}</small>
+              </span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+    <section class="budget-panel" aria-labelledby="budget-review-heading">
+      <div class="comparison-section-head">
+        <h4 id="budget-review-heading">Against plan</h4>
+        <span>Illustrative monthly budgets</span>
+      </div>
+      <div class="budget-cards">
+        {report.budgets.map((row) => (
+          <article data-budget-row={row.key}>
+            <h5>{row.label}</h5>
+            <div class="budget-amounts">
+              <p>
+                <span>Actual</span>
+                <strong data-budget-actual>{money(row.actual)}</strong>
+              </p>
+              <p>
+                <span>Plan</span>
+                <strong data-budget-plan>{money(row.budget)}</strong>
+              </p>
+            </div>
+            <div class="budget-track" aria-hidden="true">
+              <span
+                data-budget-progress
+                style={`width:${row.progress}%`}
+              ></span>
+            </div>
+            <div class="budget-result">
+              <strong class={`tone-${row.tone}`} data-budget-variance>
+                {row.variance}
+              </strong>
+              <span data-budget-detail>{row.detail}</span>
+            </div>
+            <p class="budget-attainment" data-budget-attainment>
+              {row.attainment}
+            </p>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+  <p class="comparison-sample-note">
+    Fictional demonstration figures. Budgets are shown only for the measures
+    included in this sample.
+  </p>
+</section>

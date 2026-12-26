@@ -1,3 +1,4 @@
+import { financialComparison, movementTone } from "./financial-comparison";
 import {
   demoMonths,
   summarise,
@@ -24,7 +25,6 @@ export function initFinancialDashboard(root: HTMLElement) {
   function render(index: number, announce = false) {
     const month = demoMonths[index];
     const stats = summarise(month);
-    const previous = demoMonths[index - 1];
     const values = [
       money(month.revenue),
       money(stats.grossProfit),
@@ -45,59 +45,65 @@ export function initFinancialDashboard(root: HTMLElement) {
         return li;
       }),
     );
-    text("[data-current-month]", month.label);
-    text("[data-previous-month]", previous?.label || "No earlier month");
-    const change = (value: number) =>
-      `${value > 0 ? "+" : value < 0 ? "−" : ""}${money(Math.abs(value))}`;
-    const previousStats = previous ? summarise(previous) : undefined;
-    const rows = [
-      ["Revenue", month.revenue, previous?.revenue, month.budgetRevenue],
-      [
-        "Gross profit",
-        stats.grossProfit,
-        previousStats?.grossProfit,
-        undefined,
-      ],
-      [
-        "Operating expenses",
-        stats.expenses,
-        previousStats?.expenses,
-        undefined,
-      ],
-      [
-        "Operating profit",
-        stats.profit,
-        previousStats?.profit,
-        month.budgetProfit,
-      ],
-      ["Cash balance", month.cash, previous?.cash, undefined],
-      ["Customer invoices", month.invoices, previous?.invoices, undefined],
-      [
-        "Supplier balances owed",
-        month.creditors,
-        previous?.creditors,
-        undefined,
-      ],
-    ] as const;
-    root.querySelector("[data-comparison]")!.replaceChildren(
-      ...rows.map(([label, current, last, budget]) => {
-        const tr = document.createElement("tr");
-        [
-          label,
-          money(current),
-          last === undefined ? "—" : money(last),
-          last === undefined ? "—" : change(current - last),
-          budget === undefined ? "Not set" : money(budget),
-          budget === undefined ? "—" : change(current - budget),
-        ].forEach((value, i) => {
-          const cell = document.createElement(i === 0 ? "th" : "td");
-          if (i === 0) cell.setAttribute("scope", "row");
-          cell.textContent = value;
-          tr.append(cell);
-        });
-        return tr;
-      }),
-    );
+    const review = financialComparison(index);
+    text("[data-review-month]", review.month);
+    text("[data-insight-title]", review.title);
+    text("[data-insight]", review.insight);
+    text("[data-current-month]", review.month);
+    text("[data-previous-month]", review.previous);
+    for (const row of review.trading) {
+      const element = root.querySelector<HTMLElement>(
+        `[data-trading-row="${row.key}"]`,
+      )!;
+      element.querySelector("[data-row-current]")!.textContent = money(
+        row.value,
+      );
+      element.querySelector(
+        "[data-row-current]",
+      )!.parentElement!.dataset.label = review.month;
+      element.querySelector("[data-row-previous]")!.textContent =
+        row.previous === undefined ? "—" : money(row.previous);
+      element.querySelector(
+        "[data-row-previous]",
+      )!.parentElement!.dataset.label = review.previous;
+      element.querySelector("[data-row-change]")!.textContent =
+        row.movement.amount;
+      element.querySelector("[data-row-percentage]")!.textContent =
+        row.movement.percentage;
+      element.querySelector("[data-row-movement]")!.className =
+        `trading-movement tone-${movementTone(row.key, row.movement.delta)}`;
+    }
+    for (const row of review.balances) {
+      const element = root.querySelector(`[data-balance-row="${row.key}"]`)!;
+      element.querySelector("[data-balance-current]")!.textContent = money(
+        row.value,
+      );
+      const change = element.querySelector("[data-balance-change]")!;
+      const detail = document.createElement("small");
+      detail.textContent = row.movement.percentage;
+      change.replaceChildren(
+        document.createTextNode(row.movement.amount + " "),
+        detail,
+      );
+    }
+    for (const row of review.budgets) {
+      const element = root.querySelector(`[data-budget-row="${row.key}"]`)!;
+      element.querySelector("[data-budget-actual]")!.textContent = money(
+        row.actual,
+      );
+      element.querySelector("[data-budget-plan]")!.textContent = money(
+        row.budget,
+      );
+      const variance = element.querySelector("[data-budget-variance]")!;
+      variance.textContent = row.variance;
+      variance.className = `tone-${row.tone}`;
+      element.querySelector("[data-budget-detail]")!.textContent = row.detail;
+      element.querySelector("[data-budget-attainment]")!.textContent =
+        row.attainment;
+      element.querySelector<HTMLElement>(
+        "[data-budget-progress]",
+      )!.style.width = `${row.progress}%`;
+    }
     const chart = root.querySelector<SVGElement>("[data-trend]")!;
     chart.replaceChildren();
     chart.setAttribute(

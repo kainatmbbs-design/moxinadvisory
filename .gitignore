@@ -6,3 +6,4 @@ dist/
 !.env.example
 .DS_Store
 docs/monthly-financial-health/offline-preview/
+docs/refined-financial-comparison/offline-preview/

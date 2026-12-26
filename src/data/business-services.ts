@@ -55,7 +55,7 @@ export const primaryServices = [
     note: "The £149 monthly service covers the agreed bookkeeping scope and volume. MSA Essential is a narrower package for up to 50 monthly transactions. VAT preparation support does not include tax submissions or complex VAT work.",
     faq: "How is this different from MSA Essential?",
     answer:
-      "MSA Essential is £99 per month for straightforward sole-trader finances and up to 50 monthly transactions. Virtual bookkeeping is a separate £149 monthly service including debtor and creditor reconciliations, monthly reports and VAT preparation support, with volume and scope agreed in your quote.",
+      "MSA Essential is £94.05 per month for straightforward sole-trader finances and up to 50 monthly transactions. Virtual bookkeeping is a separate £149 monthly service including debtor and creditor reconciliations, monthly reports and VAT preparation support, with volume and scope agreed in your quote.",
   },
   {
     slug: "self-assessment",
@@ -109,7 +109,7 @@ export const primaryServices = [
       "Business plans, budgets and forecast assumptions",
       "Expected receipts, payment commitments and your priorities",
     ],
-    note: "The monthly fee depends on the agreed advisory scope and complexity. MSA Growth is a £349 monthly package that combines MSA Business reporting with defined forecasting and advisory support.",
+    note: "The monthly fee depends on the agreed advisory scope and complexity. MSA Premium is a £331.55 monthly package that combines MSA Business reporting with defined forecasting and advisory support.",
     faq: "Is this an appointment as a company director?",
     answer:
       "This is a financial reporting and advisory service, not an appointment as a statutory company director. We agree responsibilities and the scope before work starts. It does not include investment advice or guaranteed business outcomes.",

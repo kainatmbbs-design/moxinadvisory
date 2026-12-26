@@ -1,0 +1,41 @@
+---
+import { packageCoverage, packageMoney } from "../data/pricing";
+interface Props {
+  slug: string;
+}
+const coverage = packageCoverage(Astro.props.slug);
+---
+
+<div class="service-package-links" data-service-packages={Astro.props.slug}>
+  <p class="service-package-label">{coverage.label}</p>
+  {coverage.plans.length > 0 && (
+    <ul class="service-package-list" aria-label="Applicable monthly packages">
+      {coverage.plans.map((plan) => (
+        <li>
+          <a href="/pricing/#monthly-packages">
+            <strong>{plan.name}</strong>
+            <span>{packageMoney(plan.price)} / month</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+  {coverage.related && (
+    <ul
+      class="service-package-list"
+      aria-label="Related support, full project quoted separately"
+    >
+      {coverage.related.map((plan) => (
+        <li>
+          <a href="/pricing/#monthly-packages">
+            <strong>{plan.name}</strong>
+            <span>
+              {packageMoney(plan.price)} / month · ongoing forecasting
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+  <p class="service-package-note">{coverage.note}</p>
+</div>

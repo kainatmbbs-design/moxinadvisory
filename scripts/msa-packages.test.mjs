@@ -15,9 +15,9 @@ test("MSA packages match the approved prices, allowances and scope", () => {
   assert.deepEqual(
     packages.map((p) => [p.name, p.price, p.transactions]),
     [
-      ["MSA Essential", 99, 50],
-      ["MSA Business", 199, 100],
-      ["MSA Growth", 349, 100],
+      ["MSA Essential", 94.05, 50],
+      ["MSA Business", 189.05, 100],
+      ["MSA Premium", 331.55, 100],
     ],
   );
   assert.ok(packages[0].features.includes("Bookkeeping"));
@@ -70,7 +70,7 @@ test("each package enquiry selects its proper service rather than offering repor
 });
 test("old enquiry names remain recognisable and transaction estimates reach the email draft", () => {
   assert.equal(legacyServiceNames["Bookkeeping"], "Virtual bookkeeping");
-  assert.equal(legacyPackageNames.Premium, "MSA Growth");
+  assert.equal(legacyPackageNames.Premium, "MSA Premium");
   const data = {
     name: "Example owner",
     email: "example@example.com",

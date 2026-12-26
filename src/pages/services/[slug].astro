@@ -1,4 +1,5 @@
 ---
+import ServicePackageLinks from "../../components/ServicePackageLinks.astro";
 import {serviceBySlug} from "../../data/business-services";
 import {site} from "../../config";
 import "../../styles/financial-health.css";
@@ -54,6 +55,7 @@ const offer=serviceBySlug(s.slug);
       </p>
     </div>
     <aside class="quote-box">
+      <ServicePackageLinks slug={s.slug} />
       <p class="eyebrow">Built around your business</p>
       <h2>A scope you understand.</h2>
       <p>

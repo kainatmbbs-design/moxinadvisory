@@ -23,21 +23,21 @@ with sync_playwright() as p:
     page.goto(origin+path);page.screenshot(path=str(shots/f'{name}-{width}.png'),full_page=True)
  page.goto(origin+'/pricing/')
  cards=page.locator('[data-package]');assert cards.count()==3
- for name,price,limit in [('MSA Essential',99,50),('MSA Business',199,100),('MSA Growth',349,100)]:
+ for name,price,limit in [('MSA Essential',94.05,50),('MSA Business',189.05,100),('MSA Premium',331.55,100)]:
   card=page.locator(f'[data-package="{name}"]');assert f'£{price}' in card.inner_text();assert f'Up to {limit}' in card.inner_text()
   card.get_by_role('link',name=f'Enquire about {name}').click()
   assert page.locator('#package').input_value()==name
   assert page.locator('#business').get_attribute('required') is not None
-  expected={'MSA Essential':'Virtual bookkeeping','MSA Business':'Monthly financial reporting','MSA Growth':'Virtual finance director'}[name]
+  expected={'MSA Essential':'Virtual bookkeeping','MSA Business':'Monthly financial reporting','MSA Premium':'Virtual finance director'}[name]
   assert page.locator('#service').input_value()==expected
   page.locator('#transactions').fill(str(limit+1));assert 'exceeds' in page.locator('#transaction-note').inner_text()
   page.goto(origin+'/pricing/')
  # Catalog data agrees with visible package prices.
  catalog=next(json.loads(s) for s in page.locator('script[type="application/ld+json"]').all_text_contents() if json.loads(s).get('@type')=='OfferCatalog')
- assert [(o['name'],o['price']) for o in catalog['itemListElement']]==[('MSA Essential',99),('MSA Business',199),('MSA Growth',349)]
+ assert [(o['name'],o['price']) for o in catalog['itemListElement']]==[('MSA Essential',94.05),('MSA Business',189.05),('MSA Premium',331.55)]
  # Old links remain usable and explicitly display the current package name and price.
  page.goto(origin+'/contact/?service=Monthly%20Financial%20Health%20Reports%20%26%20Business%20Advisory&package=Premium')
- assert page.locator('#package').input_value()=='MSA Growth'
+ assert page.locator('#package').input_value()=='MSA Premium'
  assert page.locator('#service').input_value()=='Virtual finance director'
  page.goto(origin+'/contact/?service=Bookkeeping');assert page.locator('#service').input_value()=='Virtual bookkeeping'
  assert page.locator('#package').input_value()=='Standalone service'

@@ -60,8 +60,8 @@ with sync_playwright() as p:
     if parsed.fragment:assert f'id="{parsed.fragment}"' in checked_links[parsed.path],href
  # Package CTA and email draft use the existing enquiry adapter.
  page.goto(origin+route)
- page.get_by_role('link',name='Enquire about MSA Growth',exact=True).click()
- assert page.locator('#package').input_value()=='MSA Growth'
+ page.get_by_role('link',name='Enquire about MSA Premium',exact=True).click()
+ assert page.locator('#package').input_value()=='MSA Premium'
  assert page.locator('#business').get_attribute('required') is not None
  assert page.locator('#message-label').inner_text()=='Additional requirements'
  page.locator('#name').fill('Example Owner');page.locator('#email').fill('owner@example.com')
@@ -70,7 +70,7 @@ with sync_playwright() as p:
  page.get_by_role('button',name='Open email draft').click()
  draft=page.evaluate('window.capturedDraft');assert draft.startswith('mailto:contact@moxinadvisory.com')
  body=parse_qs(urlsplit(draft).query)['body'][0]
- for value in ['MSA Growth','Example & Co','Please discuss monthly forecasts.']:assert value in body
+ for value in ['MSA Premium','Example & Co','Please discuss monthly forecasts.']:assert value in body
  assert page.locator('#message').input_value()=='Please discuss monthly forecasts.'
  assert 'Email draft requested' in page.locator('#form-status').inner_text()
  # Provider failures remain honest and preserve the entry, with no real message sent.

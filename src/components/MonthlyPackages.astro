@@ -5,6 +5,8 @@ import {
   packageAssumptions,
   packageEnquiryHref,
   transactionDefinition,
+  packageReductionPercent,
+  packageMoney,
 } from "../data/pricing";
 ---
 
@@ -25,6 +27,10 @@ import {
       Start with bookkeeping or add reporting and financial direction.
     </p>
   </div>
+  <p class="package-reduction-note">
+    Monthly package prices reduced by {packageReductionPercent}%. The stated
+    scope and transaction limits still apply.
+  </p>
   <div class="monthly-plans">
     {packages.map((plan, i) => (
       <article
@@ -40,7 +46,7 @@ import {
         </p>
         <h3>{plan.name}</h3>
         <p class="monthly-price">
-          £{plan.price}
+          {packageMoney(plan.price)}
           <span> per month</span>
         </p>
         <p>{plan.intro}</p>

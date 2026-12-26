@@ -1,4 +1,5 @@
 ---
+import {packageMoney} from "../data/pricing";
 import { monthlyPackages } from "../data/financial-health";
 import { business, services, site } from "../config";
 ---
@@ -68,7 +69,7 @@ import { business, services, site } from "../config";
         <option value="">Please select</option>
         {monthlyPackages.map((plan) => (
           <option value={plan.name}>
-            {plan.name} · £{plan.price} per month
+            {plan.name} · {packageMoney(plan.price)} per month
           </option>
         ))}
         <option value="Help me choose">Help me choose</option>

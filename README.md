@@ -81,3 +81,7 @@ The new Monthly Financial Health Reports & Business Advisory implementation, rev
 ## Revised MSA packages and core services
 
 The review branch `feat/msa-services-packages` replaces earlier fee models with the owner's five services and MSA Essential / Business / Growth packages. See [docs/msa-services-packages/README.md](docs/msa-services-packages/README.md) for prices, transaction allowances, exclusions, review files and checks. The approved production rollout is recorded in [docs/msa-services-packages/DEPLOYMENT.md](docs/msa-services-packages/DEPLOYMENT.md).
+
+## Package labels and 5% price reduction
+
+The separate review branch `feat/package-labels-five-percent` adds package labels to relevant services, names the top package MSA Premium, and lowers monthly package prices by exactly 5%. See [the review notes](docs/package-labels-five-percent/README.md). These changes are not deployed yet.

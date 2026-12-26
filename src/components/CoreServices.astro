@@ -1,4 +1,5 @@
 ---
+import ServicePackageLinks from "./ServicePackageLinks.astro";
 import { primaryServices } from "../data/business-services";
 ---
 
@@ -27,6 +28,7 @@ import { primaryServices } from "../data/business-services";
             <a href={`/services/${service.slug}/`}>{service.title}</a>
           </h3>
           <p>{service.description}</p>
+          <ServicePackageLinks slug={service.slug} />
         </div>
         <div class="core-service-price">
           <strong>{service.fee}</strong>

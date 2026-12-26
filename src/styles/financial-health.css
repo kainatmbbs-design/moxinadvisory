@@ -1423,3 +1423,79 @@
     font-size: 30px;
   }
 }
+.service-package-links {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e0d5;
+}
+.service-package-label {
+  font-size: 10px !important;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #795622 !important;
+  margin: 0 0 10px !important;
+}
+.service-package-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.service-package-list li {
+  margin: 0;
+  max-width: 100%;
+}
+.service-package-list a {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 13px;
+  background: #f7f3eb;
+  border: 1px solid #e2d8c5;
+  border-radius: 4px;
+  min-height: 48px;
+  text-decoration: none;
+}
+.service-package-list a:hover {
+  border-color: #85612b;
+  background: #f2e9d8;
+}
+.service-package-list strong {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--navy);
+}
+.service-package-list span {
+  font-size: 10px;
+  color: #52616f;
+}
+.service-package-note {
+  font-size: 11px !important;
+  color: var(--muted) !important;
+  line-height: 1.75 !important;
+  margin: 0 !important;
+}
+.package-reduction-note {
+  font-size: 12px;
+  color: #795622;
+  padding: 13px 17px;
+  background: #faf3e4;
+  border-left: 3px solid var(--gold);
+  margin: 0 0 22px;
+}
+.quote-box .service-package-links {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+  margin-bottom: 28px;
+}
+.quote-box .service-package-list {
+  flex-direction: column;
+}
+.quote-box .service-package-list li {
+  width: 100%;
+}
+.home-service-packages{width:100%;padding:14px 0;margin:2px 0 20px;border-block:1px solid #ded6c7;text-align:left}.home-service-packages>span{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.04em;color:#795622;font-weight:600;margin-bottom:8px}.home-service-packages ul{padding:0;margin:0;list-style:none}.home-service-packages li{display:flex;justify-content:space-between;gap:8px;font-size:10px;line-height:1.8;margin:4px 0}.home-service-packages strong{font-weight:500;white-space:nowrap;color:var(--navy)}.new-service .home-service-packages p{font-size:10px;margin:0;color:#52616f}

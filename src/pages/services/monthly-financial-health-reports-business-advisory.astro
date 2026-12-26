@@ -1,4 +1,5 @@
 ---
+import ServicePackageLinks from "../../components/ServicePackageLinks.astro";
 import Layout from "../../layouts/Layout.astro";
 import Button from "../../components/Button.astro";
 import FinancialDashboard from "../../components/FinancialDashboard.astro";
@@ -15,11 +16,11 @@ const reportOffer = primaryServices[0];
 const faq = [
   [
     "What is included in a financial health report?",
-    "The £199 monthly financial reporting service includes profit and loss reports, revenue and gross margin analysis, expense analysis, cash flow summaries and financial performance commentary. MSA Business also combines reporting with bookkeeping for up to 100 transactions. MSA Growth adds planning and advisory support.",
+    "The £199 monthly financial reporting service includes profit and loss reports, revenue and gross margin analysis, expense analysis, cash flow summaries and financial performance commentary. MSA Business also combines reporting with bookkeeping for up to 100 transactions. MSA Premium adds planning and advisory support.",
   ],
   [
     "How do standalone reporting and the MSA packages differ?",
-    "Standalone reporting uses complete, reconciled records. MSA Essential covers limited bookkeeping; MSA Business adds monthly reporting for up to 100 transactions; MSA Growth adds budgeting, forecasting and advisory support. Payroll, tax returns, year-end accounts and complex VAT work are quoted separately.",
+    "Standalone reporting uses complete, reconciled records. MSA Essential covers limited bookkeeping; MSA Business adds monthly reporting for up to 100 transactions; MSA Premium adds budgeting, forecasting and advisory support. Payroll, tax returns, year-end accounts and complex VAT work are quoted separately.",
   ],
   [
     "Can I see a sample before deciding?",
@@ -38,7 +39,7 @@ const faq = [
 
 <Layout
   title="Monthly management accounts UK & financial health reports"
-  description="Monthly financial reporting for £199: profit and loss reports, margin and expense analysis, cash flow summaries and commentary. Compare MSA packages from £99 to £349."
+  description="Monthly financial reporting for £199: profit and loss reports, margin and expense analysis, cash flow summaries and commentary. Compare MSA packages from £94.05 to £331.55."
 >
   <script
     type="application/ld+json"
@@ -147,9 +148,10 @@ const faq = [
       <a href="/services/virtual-finance-director/">
         virtual finance director support
       </a>{" "}
-      or MSA Growth.
+      or MSA Premium.
     </p>
   </section>
+  <section class="container"><ServicePackageLinks slug={financialHealth.slug} /></section>
   <FinancialDashboard />
   <section class="section container sample-report-section" id="sample-report">
     <div>

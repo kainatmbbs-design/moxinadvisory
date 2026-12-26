@@ -53,7 +53,7 @@ test("commentary and recommended actions use the selected month, with no invente
 test("all package links reach the existing contact flow with the correct service and price", () => {
   assert.deepEqual(
     monthlyPackages.map((p) => p.price),
-    [99, 199, 349],
+    [94.05, 189.05, 331.55],
   );
   for (const plan of monthlyPackages) {
     const url = new URL(advisoryHref(plan.name), "https://moxinadvisory.com");
@@ -70,12 +70,15 @@ test("financial enquiry email draft includes package and additional requirements
       business: "Example & Co",
       type: "Limited company",
       service: financialHealth.title,
-      package: "MSA Growth",
+      package: "MSA Premium",
       message: "Please discuss forecasting.",
     }),
   );
   assert.equal(draft.pathname, "contact@moxinadvisory.com");
-  assert.match(draft.searchParams.get("body"), /Preferred package: MSA Growth/);
+  assert.match(
+    draft.searchParams.get("body"),
+    /Preferred package: MSA Premium/,
+  );
   assert.match(draft.searchParams.get("body"), /Example & Co/);
   assert.match(draft.searchParams.get("body"), /Please discuss forecasting/);
 });

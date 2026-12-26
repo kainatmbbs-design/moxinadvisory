@@ -88,4 +88,4 @@ The separate review branch `feat/package-labels-five-percent` adds package label
 
 ## Clearer homepage and service-specific package details
 
-The review branch `feat/clear-service-packages` removes homepage package details and groups bold names, inclusions, limits and enquiry buttons on the relevant service pages. See [the review notes and screenshots](docs/clear-service-packages/README.md). These changes have not been deployed yet.
+The review branch `feat/clear-service-packages` removes homepage package details and groups bold names, inclusions, limits and enquiry buttons on the relevant service pages. See [the review notes and screenshots](docs/clear-service-packages/README.md). The approved production rollout is recorded in [the deployment notes](docs/clear-service-packages/DEPLOYMENT.md).

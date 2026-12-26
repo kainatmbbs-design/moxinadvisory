@@ -1,6 +1,6 @@
 # Cleaner homepage and detailed service packages
 
-Source branch: `feat/clear-service-packages`. This implements the owner's request to remove package details from the front page and place bold, clear package information on the appropriate service pages. Production has not been changed.
+Source branch: `feat/clear-service-packages`. This implements the owner's request to remove package details from the front page and place bold, clear package information on the appropriate service pages. The owner approved publication; [DEPLOYMENT.md](DEPLOYMENT.md) records the successful production rollout.
 
 ## Homepage
 

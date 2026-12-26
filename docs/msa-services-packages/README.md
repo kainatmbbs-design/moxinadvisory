@@ -1,6 +1,6 @@
 # Revised MSA services and monthly packages
 
-Source branch: `feat/msa-services-packages`, based on the previous financial-comparison review. This is a review implementation; it has not changed the live publishing branch, domain or DNS. The latest refined comparison layout is retained.
+Source branch: `feat/msa-services-packages`, based on the previous financial-comparison review. The owner reviewed and approved production deployment; see [DEPLOYMENT.md](DEPLOYMENT.md) for the successful rollout. The refined comparison layout is retained. No domain or DNS changes were needed.
 
 ## Approved service fees
 

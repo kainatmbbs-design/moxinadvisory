@@ -80,4 +80,4 @@ The new Monthly Financial Health Reports & Business Advisory implementation, rev
 
 ## Revised MSA packages and core services
 
-The review branch `feat/msa-services-packages` replaces earlier fee models with the owner's five services and MSA Essential / Business / Growth packages. See [docs/msa-services-packages/README.md](docs/msa-services-packages/README.md) for prices, transaction allowances, exclusions, review files and checks. These changes await review before deployment.
+The review branch `feat/msa-services-packages` replaces earlier fee models with the owner's five services and MSA Essential / Business / Growth packages. See [docs/msa-services-packages/README.md](docs/msa-services-packages/README.md) for prices, transaction allowances, exclusions, review files and checks. The approved production rollout is recorded in [docs/msa-services-packages/DEPLOYMENT.md](docs/msa-services-packages/DEPLOYMENT.md).

@@ -1,14 +1,66 @@
 export const packages = [
-  { name: 'Sole trader', from: '£30', unit: 'per month', range: '£30–£80 per month', description: 'A starting point for straightforward sole-trader accounting needs.', detail: 'Discuss your records, tax responsibilities and the level of ongoing support you need.' },
-  { name: 'Limited company', from: '£90', unit: 'per month', range: '£90–£250 per month', description: 'Accounting support shaped around your small company.', detail: 'Discuss bookkeeping, company accounts, tax and any payroll or VAT support required.' },
-  { name: 'Tailored support', from: 'Let’s talk', unit: 'a quote for your business', range: 'Priced to the agreed scope', description: 'For growing businesses or more complex accounting needs.', detail: 'Agree a combination of services that reflects your records, reporting needs and priorities.' },
+  {
+    name: "MSA Essential",
+    price: 99,
+    transactions: 50,
+    service: "Virtual bookkeeping",
+    intro: "For sole traders with straightforward finances.",
+    features: [
+      "Bookkeeping",
+      "Up to 50 monthly transactions",
+      "Bank reconciliation",
+      "Income and expense summary",
+      "Email support",
+    ],
+  },
+  {
+    name: "MSA Business",
+    price: 199,
+    transactions: 100,
+    service: "Monthly financial reporting",
+    intro: "For established small businesses.",
+    features: [
+      "Up to 100 monthly transactions",
+      "Monthly management accounts",
+      "Bank reconciliations",
+      "Profit and loss reporting",
+      "Cash flow summary",
+      "Financial performance commentary",
+    ],
+  },
+  {
+    name: "MSA Growth",
+    price: 349,
+    transactions: 100,
+    service: "Virtual finance director",
+    intro: "For growing businesses requiring financial support.",
+    features: [
+      "Everything in MSA Business",
+      "Up to 100 monthly transactions included",
+      "Budgeting and forecasting",
+      "Financial KPI dashboard",
+      "Cost and profitability analysis",
+      "Monthly advisory meeting",
+      "Business performance review",
+    ],
+  },
 ];
-export const serviceFees = [
-  { name: 'Simple Self Assessment', fee: '£100–£250', unit: 'per return', note: 'For a straightforward personal tax return. Additional income sources or complex circumstances are quoted separately.' },
-  { name: 'Sole-trader accounting package', fee: '£30–£80', unit: 'per month', note: 'Depending on your records and the services agreed.' },
-  { name: 'Small limited-company package', fee: '£90–£250', unit: 'per month', note: 'Depending on transaction volume and the accounting support agreed.' },
-  { name: 'Bookkeeping', fee: '£20–£35', unit: 'per hour', note: 'For day-to-day transaction recording and reconciliations. A fixed monthly fee can also be agreed.' },
-  { name: 'VAT return preparation', fee: '£75–£200', unit: 'per quarter', note: 'Depending on the number of transactions and condition of your records.' },
-  { name: 'Annual accounts & Corporation Tax', fee: '£550–£1,300', unit: 'per year', note: 'For small limited companies. Final scope depends on the business and records provided.' },
-  { name: 'Small payroll', fee: '£20–£50', unit: 'per month', note: 'Depending on employee numbers, pay frequency and payroll requirements.' },
+export const packageAssumptions =
+  "Payroll, tax returns, year-end accounts and complex VAT work are quoted separately. Packages cover current-month work within the stated transaction limits. Catch-up work, historical corrections and additional volume are agreed and priced separately. Your quote confirms the scope, total payable and any applicable VAT or software charges.";
+export const transactionDefinition =
+  "For these packages, one transaction means one bank or card statement entry requiring processing. MSA Growth includes the MSA Business allowance of up to 100 monthly transactions. Higher volumes and more complex records need a tailored quote.";
+export const packageEnquiryHref = (name: string) => {
+  const plan = packages.find((p) => p.name === name);
+  return `/contact/?service=${encodeURIComponent(plan?.service || "Monthly financial reporting")}${plan ? `&package=${encodeURIComponent(plan.name)}` : ""}&intent=quote`;
+};
+export const separateServices = [
+  "Payroll",
+  "Tax returns",
+  "Year-end accounts",
+  "Complex VAT work",
 ];
+export const legacyPackageNames: Record<string, string> = {
+  Essential: "MSA Essential",
+  Business: "MSA Business",
+  Premium: "MSA Growth",
+};

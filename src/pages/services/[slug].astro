@@ -1,4 +1,7 @@
 ---
+import {serviceBySlug} from "../../data/business-services";
+import {site} from "../../config";
+import "../../styles/financial-health.css";
 import Layout from "../../layouts/Layout.astro";
 import Button from "../../components/Button.astro";
 import Invitation from "../../components/Invitation.astro";
@@ -11,9 +14,12 @@ export function getStaticPaths() {
   }));
 }
 const { service: s } = Astro.props;
+const offer=serviceBySlug(s.slug);
 ---
 
 <Layout title={s.title} description={s.description}>
+  {offer && <script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'Service',name:offer.title,url:new URL(`/services/${offer.slug}/`,site.origin).href,provider:{'@id':new URL('/#business',site.origin).href},areaServed:{'@type':'Country',name:'United Kingdom'},offers:{'@type':'Offer',name:offer.title,description:`${offer.fee} ${offer.unit}. ${offer.note}`,priceCurrency:'GBP',...(offer.minPrice===offer.maxPrice?{price:offer.minPrice}:{}),priceSpecification:offer.minPrice===offer.maxPrice?{'@type':'UnitPriceSpecification',price:offer.minPrice,priceCurrency:'GBP',unitText:offer.unit}:{'@type':'PriceSpecification',minPrice:offer.minPrice,maxPrice:offer.maxPrice,priceCurrency:'GBP'}}})}/>}
+
   <section class="page-hero container">
     <p class="breadcrumb">
       <a href="/services/">Services</a> / {s.title}
@@ -21,6 +27,7 @@ const { service: s } = Astro.props;
     <p class="eyebrow">{s.short}</p>
     <h1>{s.title}</h1>
     <p class="lead">{s.description}</p>
+    {offer && <><div class="service-fee-summary"><strong>{offer.fee}</strong><span>{offer.unit}</span></div><p class="service-scope-note">{offer.note}</p></>}
     <Button href={`/contact/?service=${encodeURIComponent(s.title)}`}>
       Request a tailored quote
     </Button>
@@ -102,6 +109,6 @@ const { service: s } = Astro.props;
       </details>
     </div>
   </section>
-  {s.slug === 'management-accounts-cash-flow' && <section class="section container"><h2>Looking for regular monthly support?</h2><p>Explore our <a href={financialHealth.path}>Monthly Financial Health Reports &amp; Business Advisory</a>, with sample reporting and packages from £99 per month.</p></section>}
+  {s.slug === 'management-accounts-cash-flow' && <section class="section container"><h2>Looking for regular monthly support?</h2><p>Explore our <a href={financialHealth.path}>Monthly Financial Health Reports &amp; Business Advisory</a>, with sample reporting for £199 per month, or compare the MSA monthly packages.</p></section>}
   <Invitation />
 </Layout>

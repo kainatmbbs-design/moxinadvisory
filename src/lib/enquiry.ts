@@ -3,7 +3,7 @@ export function createEmailDraft(
   data: Record<string, string>,
 ): string {
   const subject = "Business enquiry: " + data.service;
-  const body = `Name: ${data.name}\nEmail: ${data.email}\nBusiness: ${data.business || "Not supplied"}\nBusiness type: ${data.type}${data.package ? `\nPreferred package: ${data.package}` : ""}\nService: ${data.service}\n\n${data.message}`;
+  const body = `Name: ${data.name}\nEmail: ${data.email}\nBusiness: ${data.business || "Not supplied"}\nBusiness type: ${data.type}${data.package ? `\nPreferred package: ${data.package}` : ""}${data.transactions ? `\nEstimated monthly transactions: ${data.transactions}` : ""}\nService: ${data.service}\n\n${data.message}`;
   return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 // Contract: an approved HTTPS service must validate server-side, rate-limit, filter spam,

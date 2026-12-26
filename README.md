@@ -77,3 +77,7 @@ See `docs/LAUNCH.md` before making this website public. Nothing in this project 
 ## Monthly financial reporting service
 
 The new Monthly Financial Health Reports & Business Advisory implementation, review ZIP, screenshots, enquiry configuration and validation are documented in [docs/monthly-financial-health/README.md](docs/monthly-financial-health/README.md). Its source is retained on the separate feature branch. The approved production rollout is recorded in [DEPLOYMENT.md](docs/monthly-financial-health/DEPLOYMENT.md).
+
+## Revised MSA packages and core services
+
+The review branch `feat/msa-services-packages` replaces earlier fee models with the owner's five services and MSA Essential / Business / Growth packages. See [docs/msa-services-packages/README.md](docs/msa-services-packages/README.md) for prices, transaction allowances, exclusions, review files and checks. These changes await review before deployment.

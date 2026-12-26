@@ -11,7 +11,7 @@ data=json.loads((ROOT/'src/data/financial-demo.json').read_text())
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or shutil.which('chromium'),args=['--no-sandbox'])
  page=b.new_page();errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
- paths=['/','/pricing/','/services/','/about/','/contact/','/who-we-help/','/privacy/','/my-money-privacy/','/services/bookkeeping/','/services/vat/','/services/payroll/','/services/annual-accounts-corporation-tax/','/services/self-assessment/','/services/management-accounts-cash-flow/',route]
+ paths=['/','/pricing/','/services/','/about/','/contact/','/who-we-help/','/privacy/','/my-money-privacy/','/services/bookkeeping/','/services/vat/','/services/payroll/','/services/annual-accounts-corporation-tax/','/services/self-assessment/','/services/management-accounts-cash-flow/','/services/virtual-finance-director/','/services/business-plans-financial-forecasts/',route]
  for width in [375,768,1440]:
   page.set_viewport_size({'width':width,'height':950})
   for path in paths:
@@ -43,7 +43,7 @@ with sync_playwright() as p:
  assert report.status==200 and report.body().startswith(b'%PDF-')
  schemas=page.locator('script[type="application/ld+json"]').all_text_contents()
  service=next(json.loads(s) for s in schemas if json.loads(s).get('@type')=='Service')
- assert [o['price'] for o in service['hasOfferCatalog']['itemListElement']]==[99,199,299]
+ assert service['offers']['price']==199
  assert page.locator('link[rel="canonical"]').get_attribute('href')=='https://moxinadvisory.com'+route
  # All existing local navigation destinations and fragment IDs still resolve.
  checked_links={}
@@ -60,8 +60,8 @@ with sync_playwright() as p:
     if parsed.fragment:assert f'id="{parsed.fragment}"' in checked_links[parsed.path],href
  # Package CTA and email draft use the existing enquiry adapter.
  page.goto(origin+route)
- page.get_by_role('link',name='Enquire about Premium',exact=True).click()
- assert page.locator('#package').input_value()=='Premium'
+ page.get_by_role('link',name='Enquire about MSA Growth',exact=True).click()
+ assert page.locator('#package').input_value()=='MSA Growth'
  assert page.locator('#business').get_attribute('required') is not None
  assert page.locator('#message-label').inner_text()=='Additional requirements'
  page.locator('#name').fill('Example Owner');page.locator('#email').fill('owner@example.com')
@@ -70,7 +70,7 @@ with sync_playwright() as p:
  page.get_by_role('button',name='Open email draft').click()
  draft=page.evaluate('window.capturedDraft');assert draft.startswith('mailto:contact@moxinadvisory.com')
  body=parse_qs(urlsplit(draft).query)['body'][0]
- for value in ['Premium','Example & Co','Please discuss monthly forecasts.']:assert value in body
+ for value in ['MSA Growth','Example & Co','Please discuss monthly forecasts.']:assert value in body
  assert page.locator('#message').input_value()=='Please discuss monthly forecasts.'
  assert 'Email draft requested' in page.locator('#form-status').inner_text()
  # Provider failures remain honest and preserve the entry, with no real message sent.

@@ -1,12 +1,15 @@
 ---
+import CoreServices from "../../components/CoreServices.astro";
+import "../../styles/financial-health.css";
 import Layout from "../../layouts/Layout.astro";
 import Invitation from "../../components/Invitation.astro";
+import { primaryServices } from "../../data/business-services";
 import { services } from "../../config";
 ---
 
 <Layout
   title="Bookkeeping, tax & accounting services"
-  description="Explore bookkeeping, VAT, payroll, annual accounts, Self Assessment and cash-flow planning. Request a tailored quote for your business."
+  description="Explore monthly reporting, virtual bookkeeping, Self Assessment, virtual finance director support and business plans, alongside our existing accounting services."
 >
   <section class="page-hero container">
     <p class="eyebrow">Our services</p>
@@ -19,30 +22,37 @@ import { services } from "../../config";
       Find support that fits your business.
     </p>
   </section>
+  <CoreServices />
   <section class="section container">
+    <h2>Other accounting support</h2>
     <div class="service-list">
-      {services.map((s) => (
-        <a class="service-item" href={`/services/${s.slug}/`}>
-          <div>
-            <h3>{s.title}</h3>
-            <p>{s.description}</p>
-          </div>
-          <span class="arrow" aria-hidden="true">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              aria-hidden="true"
-            >
-              <path d="M5 19 19 5M5 5h14v14" />
-            </svg>
-          </span>
-        </a>
-      ))}
+      {services
+        .filter(
+          (service) =>
+            !primaryServices.some((item) => item.slug === service.slug),
+        )
+        .map((s) => (
+          <a class="service-item" href={`/services/${s.slug}/`}>
+            <div>
+              <h3>{s.title}</h3>
+              <p>{s.description}</p>
+            </div>
+            <span class="arrow" aria-hidden="true">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+              >
+                <path d="M5 19 19 5M5 5h14v14" />
+              </svg>
+            </span>
+          </a>
+        ))}
     </div>
     <p class="contact-note" style="margin-top:30px">
       Services are subject to an agreed scope and engagement. Information on
@@ -50,6 +60,16 @@ import { services } from "../../config";
       Statutory audit is not offered.
     </p>
   </section>
-  <section class="container services-price-link"><h2>Clear starting prices.</h2><p>Simple Self Assessment from £100 per return. Bookkeeping from £20 per hour. Annual accounts and Corporation Tax from £550 per year.</p><a class="button" href="/pricing/">Explore our prices <span aria-hidden="true">↗</span></a></section>
+  <section class="container services-price-link">
+    <h2>Prefer a monthly package?</h2>
+    <p>
+      MSA Essential £99, MSA Business £199 and MSA Growth £349 per month.
+      Defined transaction limits, with payroll, tax returns, year-end accounts
+      and complex VAT work quoted separately.
+    </p>
+    <a class="button" href="/pricing/#monthly-packages">
+      Compare the MSA packages <span aria-hidden="true">→</span>
+    </a>
+  </section>
   <Invitation />
 </Layout>

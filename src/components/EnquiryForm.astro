@@ -72,9 +72,34 @@ import { business, services, site } from "../config";
           </option>
         ))}
         <option value="Help me choose">Help me choose</option>
+        <option value="Standalone service">
+          Standalone service / no monthly package
+        </option>
       </select>
       <span class="contact-note">
-        For Monthly Financial Health Reports &amp; Business Advisory.
+        For the MSA monthly packages. You can also choose a standalone service.
+      </span>
+    </div>
+    <div class="field full" id="transaction-field" hidden>
+      <label for="transactions">
+        Estimated monthly transactions <span>(optional)</span>
+      </label>
+      <input
+        id="transactions"
+        name="transactions"
+        type="number"
+        min="0"
+        step="1"
+        disabled
+        aria-describedby="transaction-note"
+      />
+      <span
+        class="contact-note"
+        id="transaction-note"
+        role="status"
+        aria-live="polite"
+      >
+        We will confirm the volume and scope in your quote.
       </span>
     </div>
     <div class="field full">
@@ -140,46 +165,80 @@ import { business, services, site } from "../config";
 </form>
 <script>
   import { createEmailDraft, submitEnquiry } from "../lib/enquiry";
-  import { financialHealth, monthlyPackages } from "../data/financial-health";
+  import { financialHealth } from "../data/financial-health";
+  import { packages, legacyPackageNames } from "../data/pricing";
+  import { legacyServiceNames } from "../data/business-services";
   const form = document.querySelector<HTMLFormElement>("#enquiry");
   const select = document.querySelector<HTMLSelectElement>("#service");
-  const requested = new URLSearchParams(location.search).get("service");
+  const params = new URLSearchParams(location.search);
+  const requestedPackage = params.get("package") || "";
+  const normalPackage =
+    legacyPackageNames[requestedPackage] || requestedPackage;
+  const incomingPlan = packages.find((plan) => plan.name === normalPackage);
+  const requested = params.get("service") || "";
+  const requestedService =
+    incomingPlan?.service || legacyServiceNames[requested] || requested;
   if (
     select &&
-    requested &&
-    [...select.options].some((o) => o.value === requested)
+    [...select.options].some((option) => option.value === requestedService)
   )
-    select.value = requested;
+    select.value = requestedService;
   const packageSelect = document.querySelector<HTMLSelectElement>("#package");
   const packageField = document.querySelector<HTMLElement>("#package-field");
   const businessField = document.querySelector<HTMLInputElement>("#business");
-  const params = new URLSearchParams(location.search);
-  function updateReportingFields() {
-    const reporting = select?.value === financialHealth.title;
-    if (packageField) packageField.hidden = !reporting;
+  const transactionField =
+    document.querySelector<HTMLElement>("#transaction-field");
+  const transactionInput =
+    document.querySelector<HTMLInputElement>("#transactions");
+  function updateVolumeNote() {
+    const plan = packages.find((p) => p.name === packageSelect?.value);
+    const above =
+      plan &&
+      transactionInput?.value &&
+      Number(transactionInput.value) > plan.transactions;
+    const note = document.querySelector("#transaction-note");
+    if (note)
+      note.textContent = above
+        ? `Your estimate exceeds the ${plan.transactions}-transaction allowance in ${plan.name}. We will discuss a separate quote for the additional volume.`
+        : plan
+          ? `${plan.name} includes up to ${plan.transactions} monthly transactions. Additional volume is quoted separately.`
+          : "We will confirm the volume and scope in your quote.";
+  }
+  function updatePackageFields() {
+    const eligible = packages.some((plan) => plan.service === select?.value);
+    if (packageField) packageField.hidden = !eligible;
     if (packageSelect) {
-      packageSelect.disabled = !reporting;
-      packageSelect.required = reporting;
+      packageSelect.disabled = !eligible;
+      packageSelect.required = eligible;
+      if (eligible && !packageSelect.value)
+        packageSelect.value = "Standalone service";
     }
-    if (businessField) businessField.required = reporting;
+    if (businessField) businessField.required = eligible;
+    if (transactionField) transactionField.hidden = !eligible;
+    if (transactionInput) transactionInput.disabled = !eligible;
     document
       .querySelector("#business-optional")
-      ?.toggleAttribute("hidden", reporting);
+      ?.toggleAttribute("hidden", eligible);
     const label = document.querySelector("#message-label");
     if (label)
-      label.textContent = reporting
+      label.textContent = eligible
         ? "Additional requirements"
         : "How can we help?";
+    updateVolumeNote();
   }
-  updateReportingFields();
-  select?.addEventListener("change", updateReportingFields);
-  const plan = params.get("package");
-  if (
-    packageSelect &&
-    !packageSelect.disabled &&
-    monthlyPackages.some((p) => p.name === plan)
-  )
-    packageSelect.value = plan!;
+  updatePackageFields();
+  if (incomingPlan && packageSelect) packageSelect.value = incomingPlan.name;
+  updateVolumeNote();
+  select?.addEventListener("change", () => {
+    if (packageSelect) packageSelect.value = "Standalone service";
+    updatePackageFields();
+  });
+  packageSelect?.addEventListener("change", () => {
+    const plan = packages.find((p) => p.name === packageSelect.value);
+    if (plan && select) select.value = plan.service;
+    updatePackageFields();
+  });
+  transactionInput?.addEventListener("input", updateVolumeNote);
   if (
     select?.value === financialHealth.title &&
     params.get("intent") === "sample"

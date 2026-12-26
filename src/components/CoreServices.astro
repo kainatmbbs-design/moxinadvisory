@@ -1,0 +1,41 @@
+---
+import { primaryServices } from "../data/business-services";
+---
+
+<section
+  class="section container core-services"
+  aria-labelledby="core-services-heading"
+>
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">FOCUSED SUPPORT FOR YOUR NEXT STEP</p>
+      <h2 id="core-services-heading">
+        Five services.
+        <br />A clear starting point.
+      </h2>
+    </div>
+    <p>
+      Choose one service or explore a monthly package. We agree the scope before
+      work starts and avoid duplicating work already included in your package.
+    </p>
+  </div>
+  <div class="core-service-list">
+    {primaryServices.map((service) => (
+      <article class="core-service-row">
+        <div>
+          <h3>
+            <a href={`/services/${service.slug}/`}>{service.title}</a>
+          </h3>
+          <p>{service.description}</p>
+        </div>
+        <div class="core-service-price">
+          <strong>{service.fee}</strong>
+          <span>{service.unit}</span>
+          <a href={`/services/${service.slug}/`}>
+            Explore service <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

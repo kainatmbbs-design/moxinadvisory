@@ -1,10 +1,11 @@
 ---
 import Button from "./Button.astro";
 import {
-  monthlyPackages,
+  packages,
   packageAssumptions,
-  advisoryHref,
-} from "../data/financial-health";
+  packageEnquiryHref,
+  transactionDefinition,
+} from "../data/pricing";
 ---
 
 <section
@@ -14,24 +15,27 @@ import {
 >
   <div class="section-head">
     <div>
-      <p class="eyebrow">A MONTHLY ROUTINE. A CLEARER VIEW.</p>
-      <h2 id="monthly-packages-heading">Choose your level of support.</h2>
+      <p class="eyebrow">THREE CLEAR MONTHLY PACKAGES</p>
+      <h2 id="monthly-packages-heading">
+        Choose the support your business needs.
+      </h2>
     </div>
     <p>
-      Start with a financial summary or add deeper reporting and time to discuss
-      the next step.
+      Defined transaction limits, clear deliverables and an agreed monthly fee.
+      Start with bookkeeping or add reporting and financial direction.
     </p>
   </div>
   <div class="monthly-plans">
-    {monthlyPackages.map((plan, i) => (
+    {packages.map((plan, i) => (
       <article
         class:list={["monthly-plan", { "monthly-plan-featured": i === 1 }]}
+        data-package={plan.name}
       >
         <p class="plan-kicker">
-          {i === 1
-            ? "REPORTING + CONVERSATION"
-            : i === 0
-              ? "THE MONTHLY ESSENTIALS"
+          {i === 0
+            ? "BOOKKEEPING"
+            : i === 1
+              ? "REPORTING + CLARITY"
               : "PLANNING + ADVISORY"}
         </p>
         <h3>{plan.name}</h3>
@@ -40,16 +44,28 @@ import {
           <span> per month</span>
         </p>
         <p>{plan.intro}</p>
+        <p class="package-transaction-limit">
+          Up to {plan.transactions} transactions / month
+        </p>
         <ul>
           {plan.features.map((feature) => (
             <li>{feature}</li>
           ))}
         </ul>
-        <Button href={advisoryHref(plan.name)}>
+        <Button href={packageEnquiryHref(plan.name)}>
           Enquire about {plan.name}
         </Button>
       </article>
     ))}
   </div>
   <p class="monthly-assumptions">{packageAssumptions}</p>
+  <details class="package-limit-note">
+    <summary>How transaction limits work</summary>
+    <p>{transactionDefinition}</p>
+    <p>
+      Records and access need to be supplied to an agreed monthly schedule. We
+      will discuss the volume and condition of your records before agreeing your
+      package.
+    </p>
+  </details>
 </section>

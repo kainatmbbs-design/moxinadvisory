@@ -6,19 +6,20 @@ import MonthlyPackages from "../../components/MonthlyPackages.astro";
 import {
   financialHealth,
   reportingAreas,
-  monthlyPackages,
   advisoryHref,
 } from "../../data/financial-health";
+import { primaryServices } from "../../data/business-services";
 import { business, site } from "../../config";
 import "../../styles/financial-health.css";
+const reportOffer = primaryServices[0];
 const faq = [
   [
     "What is included in a financial health report?",
-    "The report brings together trading results, cash balances, unpaid invoices and commentary within your chosen scope. The Essential package includes a monthly PDF summary; Business and Premium add deeper reporting and advisory support.",
+    "The £199 monthly financial reporting service includes profit and loss reports, revenue and gross margin analysis, expense analysis, cash flow summaries and financial performance commentary. MSA Business also combines reporting with bookkeeping for up to 100 transactions. MSA Growth adds planning and advisory support.",
   ],
   [
-    "Do these packages include bookkeeping or tax returns?",
-    "No. Prices assume complete and reconciled accounting records. Bookkeeping, tax submissions and historical corrections are quoted separately. We agree what is included and the total payable before work starts.",
+    "How do standalone reporting and the MSA packages differ?",
+    "Standalone reporting uses complete, reconciled records. MSA Essential covers limited bookkeeping; MSA Business adds monthly reporting for up to 100 transactions; MSA Growth adds budgeting, forecasting and advisory support. Payroll, tax returns, year-end accounts and complex VAT work are quoted separately.",
   ],
   [
     "Can I see a sample before deciding?",
@@ -37,7 +38,7 @@ const faq = [
 
 <Layout
   title="Monthly management accounts UK & financial health reports"
-  description="Monthly financial health reports for small businesses, management accounts and cash flow analysis. Explore £99, £199 and £299 monthly reporting and advisory packages."
+  description="Monthly financial reporting for £199: profit and loss reports, margin and expense analysis, cash flow summaries and commentary. Compare MSA packages from £99 to £349."
 >
   <script
     type="application/ld+json"
@@ -50,24 +51,19 @@ const faq = [
       url: new URL(financialHealth.path, site.origin).href,
       provider: { "@id": new URL("/#business", site.origin).href },
       areaServed: { "@type": "Country", name: "United Kingdom" },
-      hasOfferCatalog: {
-        "@type": "OfferCatalog",
-        name: "Monthly reporting packages",
-        itemListElement: monthlyPackages.map((p) => ({
-          "@type": "Offer",
-          name: p.name,
+      offers: {
+        "@type": "Offer",
+        name: financialHealth.title,
+        price: reportOffer.minPrice,
+        priceCurrency: "GBP",
+        description: reportOffer.note,
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: reportOffer.minPrice,
           priceCurrency: "GBP",
-          price: p.price,
-          description: `${p.features.join("; ")}. Monthly price assumes complete and reconciled records. Any applicable VAT and software charges confirmed in your quote.`,
-          url: new URL(`${financialHealth.path}#monthly-packages`, site.origin)
-            .href,
-          priceSpecification: {
-            "@type": "UnitPriceSpecification",
-            price: p.price,
-            priceCurrency: "GBP",
-            unitText: "month",
-          },
-        })),
+          unitText: "month",
+        },
+        url: new URL(financialHealth.path, site.origin).href,
       },
     })}
   />
@@ -76,12 +72,17 @@ const faq = [
       <a href="/services/">Services</a> / Monthly reporting & advisory
     </p>
     <p class="eyebrow">A CLEARER VIEW OF YOUR BUSINESS</p>
-    <h1>Monthly Financial Health Reports & Business Advisory</h1>
+    <h1>Monthly financial reporting</h1>
     <p class="lead">
       Understand what your business earns, where the money goes and what needs
       attention next. Monthly management accounts UK businesses can use, with
       practical explanations and an agreed action plan.
     </p>
+    <div class="service-fee-summary">
+      <strong>{reportOffer.fee}</strong>
+      <span>per month</span>
+    </div>
+    <p class="service-scope-note">{reportOffer.note}</p>
     <div class="actions">
       <Button href={advisoryHref()}>Get a Personalised Quote</Button>
       <Button href="#monthly-packages" secondary>
@@ -109,8 +110,8 @@ const faq = [
       </div>
       <p>
         Financial health reports for small businesses bring profitability,
-        spending and cash into one conversation. Useful for sole traders,
-        contractors, growing businesses and small limited companies.
+        spending and cash into one conversation. Designed for small limited
+        companies, restaurants, retailers and contractors.
       </p>
     </div>
     <div class="reporting-areas">
@@ -136,6 +137,18 @@ const faq = [
         </article>
       ))}
     </div>
+  </section>
+  <section class="container service-scope-note">
+    <p>
+      The standalone reporting scope covers monthly profit and loss reports,
+      revenue and gross margin analysis, expense analysis, cash flow summaries
+      and financial performance commentary. Additional budgeting, forecasting,
+      KPI dashboard work and monthly advisory meetings are available through{" "}
+      <a href="/services/virtual-finance-director/">
+        virtual finance director support
+      </a>{" "}
+      or MSA Growth.
+    </p>
   </section>
   <FinancialDashboard />
   <section class="section container sample-report-section" id="sample-report">

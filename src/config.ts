@@ -1,3 +1,4 @@
+import { primaryServices } from "./data/business-services";
 import { financialHealth } from "./data/financial-health";
 export const business = {
   name: "Moxin Sterling Advisory",
@@ -30,7 +31,7 @@ export const navigation = [
   { label: "FAQs", href: "/#faqs" },
   { label: "Contact", href: "/contact/" },
 ];
-export const services = [
+const existingServices = [
   {
     slug: "bookkeeping",
     title: "Bookkeeping",
@@ -167,11 +168,17 @@ export const services = [
     slug: financialHealth.slug,
     title: financialHealth.title,
     short: "A clearer monthly view",
-    description: "Monthly financial health reports, management accounts and practical recommendations. Packages from £99 per month.",
+    description: "Monthly profit and loss reporting, financial analysis and commentary for £199 per month.",
     audience: "Small businesses that want to understand profitability, spending and cash.",
     includes: ["Monthly financial reporting", "Profitability and cash flow analysis", "Practical business recommendations"],
     needs: ["Complete and reconciled accounting records", "Agreed reporting priorities"],
     faq: "Can I see a sample?",
     answer: "Yes. Explore the fictional dashboard and download the sample report on our monthly financial health service page.",
   },
+];
+
+// Keep established URLs while replacing their copy and adding the new services.
+export const services = [
+ ...existingServices.map(service=>primaryServices.find(item=>item.slug===service.slug) || service),
+ ...primaryServices.filter(service=>!existingServices.some(item=>item.slug===service.slug)),
 ];

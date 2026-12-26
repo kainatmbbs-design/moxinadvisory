@@ -25,9 +25,11 @@ with sync_playwright() as p:
   page.goto(origin+'/pricing/')
  schema=next(json.loads(s) for s in page.locator('script[type="application/ld+json"]').all_text_contents() if json.loads(s).get('@type')=='OfferCatalog')
  assert [o['price'] for o in schema['itemListElement']]==[94.05,189.05,331.55]
- page.goto(origin+'/services/self-assessment/');assert 'quoted separately from all packages' in page.locator('[data-service-packages]').inner_text().lower()
+ page.goto(origin+'/services/self-assessment/');assert page.locator('[data-detailed-package]').count()==0
+ assert 'Self Assessment Return' in page.locator('[data-standalone-package]').inner_text()
  assert page.locator('[data-service-packages] .service-package-list').count()==0
- page.goto(origin+'/services/business-plans-financial-forecasts/');assert 'not the full business-plan project' in page.locator('[data-service-packages]').inner_text()
+ page.goto(origin+'/services/business-plans-financial-forecasts/');assert page.locator('[data-detailed-package]').count()==0
+ assert '£199–£399' in page.locator('[data-standalone-package]').inner_text()
  page.goto(origin+'/contact/?package=MSA%20Growth');assert page.locator('#package').input_value()=='MSA Premium'
  assert '£331.55' in page.locator('#package option:checked').inner_text()
  assert not errors,errors

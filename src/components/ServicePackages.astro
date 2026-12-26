@@ -1,0 +1,153 @@
+---
+import Button from "./Button.astro";
+import {
+  servicePackageDetails,
+  expandedFeatures,
+} from "../data/service-packages";
+import {
+  packageMoney,
+  packageEnquiryHref,
+  packageAssumptions,
+} from "../data/pricing";
+interface Props {
+  slug: string;
+  title: string;
+  includes?: string[];
+}
+const { slug, title, includes = [] } = Astro.props;
+const details = servicePackageDetails(slug);
+---
+
+<section
+  class="section container service-plan-section"
+  id="service-packages"
+  data-service-packages={slug}
+  aria-labelledby="service-plan-heading"
+>
+  {slug === "monthly-financial-health-reports-business-advisory" && (
+    <span
+      id="monthly-packages"
+      class="service-plan-anchor"
+      aria-hidden="true"
+    ></span>
+  )}
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">CLEAR OPTIONS. DEFINED INCLUSIONS.</p>
+      <h2 id="service-plan-heading">{details.heading}</h2>
+    </div>
+    <p>{details.note}</p>
+  </div>
+  {details.plans.length > 0 && (
+    <>
+      <div
+        class:list={[
+          "service-plan-grid",
+          `service-plan-count-${details.plans.length}`,
+        ]}
+      >
+        {details.plans.map((plan) => (
+          <article
+            class="service-detail-plan"
+            data-detailed-package={plan.name}
+          >
+            <div class="service-plan-summary">
+              <p class="plan-kicker">MONTHLY PACKAGE</p>
+              <h3>
+                <strong>{plan.name}</strong>
+              </h3>
+              <p class="service-detail-price">
+                {packageMoney(plan.price)}
+                <span> per month</span>
+              </p>
+              <p class="service-detail-audience">{plan.intro}</p>
+              <p class="package-transaction-limit">
+                Up to {plan.transactions} monthly transactions
+              </p>
+            </div>
+            <div class="service-plan-inclusions">
+              <h4>What’s included</h4>
+              <ul>
+                {expandedFeatures(plan.name).map((feature) => (
+                  <li>{feature}</li>
+                ))}
+              </ul>
+            </div>
+            <Button href={packageEnquiryHref(plan.name)}>
+              Enquire about {plan.name}
+            </Button>
+          </article>
+        ))}
+      </div>
+      <p class="monthly-assumptions">{packageAssumptions}</p>
+    </>
+  )}
+  {details.standalone ? (
+    <article class="standalone-service-plan" data-standalone-package>
+      <div>
+        <p class="eyebrow">
+          {details.plans.length > 0
+            ? "PREFER THIS SERVICE ON ITS OWN?"
+            : "ONE-OFF SERVICE PACKAGE"}
+        </p>
+        <h3>
+          <strong>{details.standalone.name}</strong>
+        </h3>
+        <p class="service-detail-price">
+          {details.standalone.fee}
+          <span> {details.standalone.unit}</span>
+        </p>
+        <Button href={`/contact/?service=${encodeURIComponent(title)}`}>
+          Request a personalised quote
+        </Button>
+      </div>
+      <div>
+        <h4>What’s included</h4>
+        <ul>
+          {details.standalone.includes.map((feature) => (
+            <li>{feature}</li>
+          ))}
+        </ul>
+        <p class="service-plan-scope">{details.standalone.note}</p>
+      </div>
+    </article>
+  ) : (
+    <article class="standalone-service-plan" data-standalone-package>
+      <div>
+        <p class="eyebrow">QUOTED SEPARATELY</p>
+        <h3>
+          <strong>{title}</strong>
+        </h3>
+        <p class="service-detail-price">Tailored quote</p>
+        <Button href={`/contact/?service=${encodeURIComponent(title)}`}>
+          Discuss your requirements
+        </Button>
+      </div>
+      <div>
+        <h4>Support may include</h4>
+        <ul>
+          {includes.map((feature) => (
+            <li>{feature}</li>
+          ))}
+        </ul>
+        <p class="service-plan-scope">
+          {details.note} Your quote will confirm the work, responsibilities and
+          total payable before you commit.
+        </p>
+      </div>
+    </article>
+  )}
+  {details.related && (
+    <p class="service-plan-related">
+      Need ongoing budgeting and forecasting after your project?{" "}
+      <a href="/pricing/#monthly-packages">
+        Explore <strong>{details.related[0].name}</strong> at{" "}
+        {packageMoney(details.related[0].price)} per month
+      </a>
+      . The full business-plan project is quoted separately.
+    </p>
+  )}
+  <a class="text-link" href="/pricing/#monthly-packages">
+    Compare all monthly packages <span aria-hidden="true">→</span>
+  </a>
+</section>

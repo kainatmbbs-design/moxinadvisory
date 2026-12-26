@@ -1,9 +1,8 @@
 ---
-import ServicePackageLinks from "../../components/ServicePackageLinks.astro";
+import ServicePackages from "../../components/ServicePackages.astro";
 import Layout from "../../layouts/Layout.astro";
 import Button from "../../components/Button.astro";
 import FinancialDashboard from "../../components/FinancialDashboard.astro";
-import MonthlyPackages from "../../components/MonthlyPackages.astro";
 import {
   financialHealth,
   reportingAreas,
@@ -151,7 +150,7 @@ const faq = [
       or MSA Premium.
     </p>
   </section>
-  <section class="container"><ServicePackageLinks slug={financialHealth.slug} /></section>
+  <ServicePackages slug={financialHealth.slug} title={financialHealth.title} includes={reportOffer.includes} />
   <FinancialDashboard />
   <section class="section container sample-report-section" id="sample-report">
     <div>
@@ -201,7 +200,6 @@ const faq = [
       <p>Results. Context. Next steps.</p>
     </aside>
   </section>
-  <MonthlyPackages />
   <section class="section advisory-routine">
     <div class="container">
       <div class="section-head">

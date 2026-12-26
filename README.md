@@ -85,3 +85,7 @@ The review branch `feat/msa-services-packages` replaces earlier fee models with 
 ## Package labels and 5% price reduction
 
 The separate review branch `feat/package-labels-five-percent` adds package labels to relevant services, names the top package MSA Premium, and lowers monthly package prices by exactly 5%. See [the review notes](docs/package-labels-five-percent/README.md). The approved production rollout is recorded in [the deployment notes](docs/package-labels-five-percent/DEPLOYMENT.md).
+
+## Clearer homepage and service-specific package details
+
+The review branch `feat/clear-service-packages` removes homepage package details and groups bold names, inclusions, limits and enquiry buttons on the relevant service pages. See [the review notes and screenshots](docs/clear-service-packages/README.md). These changes have not been deployed yet.

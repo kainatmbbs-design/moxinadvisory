@@ -1,5 +1,5 @@
 ---
-import ServicePackageLinks from "../../components/ServicePackageLinks.astro";
+import ServicePackages from "../../components/ServicePackages.astro";
 import {serviceBySlug} from "../../data/business-services";
 import {site} from "../../config";
 import "../../styles/financial-health.css";
@@ -32,17 +32,12 @@ const offer=serviceBySlug(s.slug);
     <Button href={`/contact/?service=${encodeURIComponent(s.title)}`}>
       Request a tailored quote
     </Button>
+    <a class="text-link service-plan-jump" href="#service-packages">View options and inclusions <span aria-hidden="true">↓</span></a>
   </section>
   <section class="section container split">
     <div class="prose">
       <h2 style="margin-top:0">Who this suits</h2>
       <p>{s.audience}</p>
-      <h2>What support may include</h2>
-      <ul class="content-list">
-        {s.includes.map((item) => (
-          <li>{item}</li>
-        ))}
-      </ul>
       <h2>What you may need to provide</h2>
       <ul class="content-list">
         {s.needs.map((item) => (
@@ -55,7 +50,6 @@ const offer=serviceBySlug(s.slug);
       </p>
     </div>
     <aside class="quote-box">
-      <ServicePackageLinks slug={s.slug} />
       <p class="eyebrow">Built around your business</p>
       <h2>A scope you understand.</h2>
       <p>
@@ -86,6 +80,7 @@ const offer=serviceBySlug(s.slug);
       </a>
     </aside>
   </section>
+  <ServicePackages slug={s.slug} title={s.title} includes={s.includes} />
   <section class="container section" style="padding-top:0">
     <h2>Questions about {s.title.toLowerCase()}</h2>
     <div class="faq-list">

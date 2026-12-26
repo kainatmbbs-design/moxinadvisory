@@ -76,4 +76,4 @@ See `docs/LAUNCH.md` before making this website public. Nothing in this project 
 
 ## Monthly financial reporting service
 
-The new Monthly Financial Health Reports & Business Advisory implementation, review ZIP, screenshots, enquiry configuration and validation are documented in [docs/monthly-financial-health/README.md](docs/monthly-financial-health/README.md). It is on a separate review branch and has not been deployed to production.
+The new Monthly Financial Health Reports & Business Advisory implementation, review ZIP, screenshots, enquiry configuration and validation are documented in [docs/monthly-financial-health/README.md](docs/monthly-financial-health/README.md). Its source is retained on the separate feature branch. The approved production rollout is recorded in [DEPLOYMENT.md](docs/monthly-financial-health/DEPLOYMENT.md).

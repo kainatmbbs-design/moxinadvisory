@@ -4,7 +4,7 @@ Implemented on `feat/monthly-financial-health` from `design/navy-gold-rebuild` (
 
 ## Review before production deployment
 
-Production has not been changed. This review build uses `PUBLIC_INDEXING=false` and preserves the production canonical origin. No DNS, CNAME, production branch or deployment workflow was modified.
+The initial review did not change production. The owner subsequently approved publication; see [DEPLOYMENT.md](DEPLOYMENT.md) for the successful production rollout. The retained review build uses `PUBLIC_INDEXING=false` and preserves the production canonical origin. No DNS, CNAME, production branch or deployment workflow was modified.
 
 - Download `review-preview.zip`, extract the whole ZIP, and open `index.html` in a normal browser. No Node installation or commands should be needed. The export uses relative `.html` navigation, embedded scripts and embedded font/CSS resources so package enquiries and dashboard selection can be reviewed separately from production.
 - The new service is at `services/monthly-financial-health-reports-business-advisory/index.html` inside the ZIP.

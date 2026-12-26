@@ -1,3 +1,4 @@
+import { financialHealth } from "./data/financial-health";
 export const business = {
   name: "Moxin Sterling Advisory",
   displayName: "Moxin Sterling Advisory",
@@ -161,5 +162,16 @@ export const services = [
     faq: "Are forecasts guaranteed?",
     answer:
       "No. Forecasts depend on assumptions and the information available. We explain those assumptions and can review them as circumstances change.",
+  },
+  {
+    slug: financialHealth.slug,
+    title: financialHealth.title,
+    short: "A clearer monthly view",
+    description: "Monthly financial health reports, management accounts and practical recommendations. Packages from £99 per month.",
+    audience: "Small businesses that want to understand profitability, spending and cash.",
+    includes: ["Monthly financial reporting", "Profitability and cash flow analysis", "Practical business recommendations"],
+    needs: ["Complete and reconciled accounting records", "Agreed reporting priorities"],
+    faq: "Can I see a sample?",
+    answer: "Yes. Explore the fictional dashboard and download the sample report on our monthly financial health service page.",
   },
 ];

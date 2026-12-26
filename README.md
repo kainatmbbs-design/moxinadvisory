@@ -73,3 +73,7 @@ An adapter is prepared in `src/lib/enquiry.ts`. It expects an HTTPS endpoint acc
 5. Test real delivery, rejection, network failure and spam handling. Browser test mocks do not establish email delivery.
 
 See `docs/LAUNCH.md` before making this website public. Nothing in this project verifies incorporation, professional authorisation or the domain's live configuration.
+
+## Monthly financial reporting service
+
+The new Monthly Financial Health Reports & Business Advisory implementation, review ZIP, screenshots, enquiry configuration and validation are documented in [docs/monthly-financial-health/README.md](docs/monthly-financial-health/README.md). It is on a separate review branch and has not been deployed to production.

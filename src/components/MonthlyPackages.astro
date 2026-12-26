@@ -1,0 +1,55 @@
+---
+import Button from "./Button.astro";
+import {
+  monthlyPackages,
+  packageAssumptions,
+  advisoryHref,
+} from "../data/financial-health";
+---
+
+<section
+  class="section container monthly-pricing"
+  id="monthly-packages"
+  aria-labelledby="monthly-packages-heading"
+>
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">A MONTHLY ROUTINE. A CLEARER VIEW.</p>
+      <h2 id="monthly-packages-heading">Choose your level of support.</h2>
+    </div>
+    <p>
+      Start with a financial summary or add deeper reporting and time to discuss
+      the next step.
+    </p>
+  </div>
+  <div class="monthly-plans">
+    {monthlyPackages.map((plan, i) => (
+      <article
+        class:list={["monthly-plan", { "monthly-plan-featured": i === 1 }]}
+      >
+        <p class="plan-kicker">
+          {i === 1
+            ? "REPORTING + CONVERSATION"
+            : i === 0
+              ? "THE MONTHLY ESSENTIALS"
+              : "PLANNING + ADVISORY"}
+        </p>
+        <h3>{plan.name}</h3>
+        <p class="monthly-price">
+          £{plan.price}
+          <span> per month</span>
+        </p>
+        <p>{plan.intro}</p>
+        <ul>
+          {plan.features.map((feature) => (
+            <li>{feature}</li>
+          ))}
+        </ul>
+        <Button href={advisoryHref(plan.name)}>
+          Enquire about {plan.name}
+        </Button>
+      </article>
+    ))}
+  </div>
+  <p class="monthly-assumptions">{packageAssumptions}</p>
+</section>

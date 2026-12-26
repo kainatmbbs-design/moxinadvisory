@@ -1,0 +1,251 @@
+---
+import demo from "../data/financial-demo.json";
+import {
+  demoMonths,
+  summarise,
+  money,
+  commentary,
+  recommendations,
+} from "../lib/financial-demo";
+const selected = demoMonths.length - 1;
+const month = demoMonths[selected];
+const stats = summarise(month);
+const metrics = [
+  ["Monthly revenue", money(month.revenue)],
+  ["Gross profit", money(stats.grossProfit)],
+  ["Operating profit", money(stats.profit)],
+  ["Operating profit margin", `${stats.margin.toFixed(1)}%`],
+  ["Cash balance", money(month.cash)],
+  ["Outstanding customer invoices", money(month.invoices)],
+];
+---
+
+<section
+  class="section dashboard-section"
+  id="demo-dashboard"
+  aria-labelledby="dashboard-heading"
+>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">EXPLORE A SAMPLE MONTH</p>
+        <h2 id="dashboard-heading">The numbers, with context.</h2>
+      </div>
+      <p>
+        A demonstration of small business financial reporting. Select a month to
+        update the figures, charts and commentary.
+      </p>
+    </div>
+    <div class="financial-dashboard" data-financial-dashboard>
+      <div class="dashboard-top">
+        <div>
+          <span class="demo-badge">FICTIONAL DATA · DEMONSTRATION ONLY</span>
+          <h3>{demo.company}</h3>
+          <p>Management view · GBP · before interest and tax</p>
+        </div>
+        <div class="month-field">
+          <label for="report-month">Reporting month</label>
+          <select id="report-month" name="report-month">
+            {demoMonths.map((m, i) => (
+              <option value={i} selected={i === selected}>
+                {m.label}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+      <p
+        class="dashboard-status visually-hidden"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        Showing {month.label}. All figures are fictional.
+      </p>
+      <div class="dashboard-metrics">
+        {metrics.map(([label, value], i) => (
+          <div class="dashboard-metric">
+            <span>{label}</span>
+            <strong data-metric={i}>{value}</strong>
+          </div>
+        ))}
+      </div>
+      <div class="dashboard-charts">
+        <figure class="dashboard-chart">
+          <figcaption>Revenue & operating profit trend</figcaption>
+          <div class="chart-legend">
+            <span>
+              <i class="legend-revenue"></i>Revenue
+            </span>
+            <span>
+              <i class="legend-profit"></i>Operating profit (dashed)
+            </span>
+          </div>
+          <svg
+            data-trend
+            viewBox="0 0 600 270"
+            role="img"
+            aria-label="Revenue and operating profit for the demonstration period. Exact values are in the monthly data table below."
+          ></svg>
+          <p class="chart-footnote">
+            Series shown up to the selected month. Profit is before interest and
+            tax.
+          </p>
+        </figure>
+        <figure class="dashboard-chart">
+          <figcaption>Operating expense breakdown</figcaption>
+          <div data-expenses class="expense-bars">
+            {Object.entries(month.expenses).map(([label, value]) => (
+              <div class="expense-row">
+                <div>
+                  <span>{label}</span>
+                  <strong>{money(value)}</strong>
+                </div>
+                <div class="expense-track">
+                  <span
+                    style={`width:${(value / stats.expenses) * 100}%`}
+                  ></span>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p class="chart-footnote">
+            <span data-expense-total>
+              Total operating expenses: {money(stats.expenses)}. Cost of sales:{" "}
+              {money(month.costOfSales)} (excluded from this chart).
+            </span>
+          </p>
+        </figure>
+      </div>
+      <div class="comparison-heading">
+        <h3>Monthly comparison</h3>
+        <p>
+          Difference is selected month minus previous month or budget. A
+          positive difference is not always favourable.
+        </p>
+      </div>
+      <div
+        class="dashboard-table-wrap"
+        role="region"
+        aria-label="Monthly comparison, scroll horizontally on small screens"
+        tabindex="0"
+      >
+        <table class="financial-table">
+          <caption class="visually-hidden">
+            Selected month, previous month and budget comparison
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Measure</th>
+              <th scope="col" data-current-month>
+                {month.label}
+              </th>
+              <th scope="col" data-previous-month>
+                {demoMonths[selected - 1].label}
+              </th>
+              <th scope="col">Monthly change</th>
+              <th scope="col">Budget</th>
+              <th scope="col">vs budget</th>
+            </tr>
+          </thead>
+          <tbody data-comparison></tbody>
+        </table>
+      </div>
+      <div class="dashboard-commentary">
+        <article>
+          <p class="eyebrow">MANAGEMENT COMMENTARY</p>
+          <h3>What the figures suggest</h3>
+          <p data-commentary>{commentary(selected)}</p>
+          <dl class="working-capital">
+            <div>
+              <dt>Overdue customer invoices</dt>
+              <dd data-overdue>{money(month.overdue)}</dd>
+            </div>
+            <div>
+              <dt>Supplier balances owed</dt>
+              <dd data-creditors>{money(month.creditors)}</dd>
+            </div>
+          </dl>
+        </article>
+        <article>
+          <p class="eyebrow">RECOMMENDED BUSINESS ACTIONS</p>
+          <h3>A practical next step</h3>
+          <ol data-recommendations>
+            {recommendations(selected).map((action) => (
+              <li>{action}</li>
+            ))}
+          </ol>
+        </article>
+      </div>
+      <details class="dashboard-data">
+        <summary>View all monthly figures and calculation notes</summary>
+        <p>
+          All figures are invented for {demo.company}. Gross profit = revenue
+          less cost of sales. Operating profit = gross profit less operating
+          expenses. Operating margin = operating profit ÷ revenue. Invoices
+          include overdue balances. Cash, debtors and creditors are balances,
+          not profit measures. Budgets are illustrative; no cash-flow forecast
+          or tax calculation is implied.
+        </p>
+        <div
+          class="dashboard-table-wrap"
+          role="region"
+          aria-label="All demonstration financial data, scroll horizontally on small screens"
+          tabindex="0"
+        >
+          <table class="financial-table">
+            <caption>Fictional monthly data · GBP</caption>
+            <thead>
+              <tr>
+                <th scope="col">Month</th>
+                <th scope="col">Revenue</th>
+                <th scope="col">Cost of sales</th>
+                <th scope="col">Gross profit</th>
+                <th scope="col">Operating costs</th>
+                <th scope="col">Operating profit</th>
+                <th scope="col">Cash</th>
+                <th scope="col">Customer invoices</th>
+                <th scope="col">Supplier balances</th>
+              </tr>
+            </thead>
+            <tbody>
+              {demoMonths.map((m) => {
+                const s = summarise(m);
+                return (
+                  <tr>
+                    <th scope="row">{m.label}</th>
+                    <td>{money(m.revenue)}</td>
+                    <td>{money(m.costOfSales)}</td>
+                    <td>{money(s.grossProfit)}</td>
+                    <td>{money(s.expenses)}</td>
+                    <td>{money(s.profit)}</td>
+                    <td>{money(m.cash)}</td>
+                    <td>{money(m.invoices)}</td>
+                    <td>{money(m.creditors)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <p class="demo-disclaimer">
+        {demo.disclaimer} This dashboard does not connect to accounting software
+        or display live client data.
+      </p>
+      <noscript>
+        <p class="notice">
+          JavaScript is needed to change the selected month and draw the trend
+          chart. The June summary and the full monthly data table are available
+          above without JavaScript.
+        </p>
+      </noscript>
+    </div>
+  </div>
+</section>
+<script>
+  import { initFinancialDashboard } from "../lib/financial-dashboard";
+  document
+    .querySelectorAll<HTMLElement>("[data-financial-dashboard]")
+    .forEach(initFinancialDashboard);
+</script>

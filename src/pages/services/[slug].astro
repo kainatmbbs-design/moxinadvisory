@@ -2,9 +2,10 @@
 import Layout from "../../layouts/Layout.astro";
 import Button from "../../components/Button.astro";
 import Invitation from "../../components/Invitation.astro";
+import { financialHealth } from "../../data/financial-health";
 import { services } from "../../config";
 export function getStaticPaths() {
-  return services.map((service) => ({
+  return services.filter(service => service.slug !== financialHealth.slug).map((service) => ({
     params: { slug: service.slug },
     props: { service },
   }));
@@ -101,5 +102,6 @@ const { service: s } = Astro.props;
       </details>
     </div>
   </section>
+  {s.slug === 'management-accounts-cash-flow' && <section class="section container"><h2>Looking for regular monthly support?</h2><p>Explore our <a href={financialHealth.path}>Monthly Financial Health Reports &amp; Business Advisory</a>, with sample reporting and packages from £99 per month.</p></section>}
   <Invitation />
 </Layout>

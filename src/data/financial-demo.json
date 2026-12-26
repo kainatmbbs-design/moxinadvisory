@@ -1,0 +1,120 @@
+{
+  "company": "Example Trading Ltd",
+  "disclaimer": "Fictional demonstration data only. This is not a client report or financial advice.",
+  "months": [
+    {
+      "label": "January 2026",
+      "short": "Jan",
+      "revenue": 14500,
+      "costOfSales": 7000,
+      "cash": 6200,
+      "invoices": 5100,
+      "creditors": 3200,
+      "overdue": 1600,
+      "budgetRevenue": 15000,
+      "budgetProfit": 3600,
+      "expenses": {
+        "Staff": 2100,
+        "Premises": 900,
+        "Software": 300,
+        "Marketing": 500,
+        "Other": 300
+      }
+    },
+    {
+      "label": "February 2026",
+      "short": "Feb",
+      "revenue": 15800,
+      "costOfSales": 7700,
+      "cash": 6700,
+      "invoices": 5400,
+      "creditors": 3300,
+      "overdue": 1700,
+      "budgetRevenue": 16000,
+      "budgetProfit": 4000,
+      "expenses": {
+        "Staff": 2100,
+        "Premises": 900,
+        "Software": 350,
+        "Marketing": 500,
+        "Other": 300
+      }
+    },
+    {
+      "label": "March 2026",
+      "short": "Mar",
+      "revenue": 16400,
+      "costOfSales": 7900,
+      "cash": 7100,
+      "invoices": 5700,
+      "creditors": 3400,
+      "overdue": 1800,
+      "budgetRevenue": 16500,
+      "budgetProfit": 4300,
+      "expenses": {
+        "Staff": 2200,
+        "Premises": 900,
+        "Software": 350,
+        "Marketing": 500,
+        "Other": 300
+      }
+    },
+    {
+      "label": "April 2026",
+      "short": "Apr",
+      "revenue": 17200,
+      "costOfSales": 8100,
+      "cash": 7600,
+      "invoices": 5900,
+      "creditors": 3600,
+      "overdue": 1800,
+      "budgetRevenue": 17500,
+      "budgetProfit": 5000,
+      "expenses": {
+        "Staff": 2200,
+        "Premises": 900,
+        "Software": 350,
+        "Marketing": 550,
+        "Other": 300
+      }
+    },
+    {
+      "label": "May 2026",
+      "short": "May",
+      "revenue": 17900,
+      "costOfSales": 8350,
+      "cash": 7900,
+      "invoices": 6000,
+      "creditors": 3800,
+      "overdue": 1900,
+      "budgetRevenue": 18000,
+      "budgetProfit": 5300,
+      "expenses": {
+        "Staff": 2300,
+        "Premises": 900,
+        "Software": 350,
+        "Marketing": 550,
+        "Other": 300
+      }
+    },
+    {
+      "label": "June 2026",
+      "short": "Jun",
+      "revenue": 18500,
+      "costOfSales": 8500,
+      "cash": 8400,
+      "invoices": 6200,
+      "creditors": 3900,
+      "overdue": 2000,
+      "budgetRevenue": 19000,
+      "budgetProfit": 6000,
+      "expenses": {
+        "Staff": 2200,
+        "Premises": 900,
+        "Software": 350,
+        "Marketing": 450,
+        "Other": 300
+      }
+    }
+  ]
+}

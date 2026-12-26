@@ -1,4 +1,5 @@
 ---
+import { monthlyPackages } from "../data/financial-health";
 import { business, services, site } from "../config";
 ---
 
@@ -9,7 +10,7 @@ import { business, services, site } from "../config";
 >
   <div class="form-grid">
     <div class="field">
-      <label for="name">Name</label>
+      <label for="name">Full name</label>
       <input
         id="name"
         name="name"
@@ -31,7 +32,7 @@ import { business, services, site } from "../config";
     </div>
     <div class="field full">
       <label for="business">
-        Business name <span>(optional)</span>
+        Business name <span id="business-optional">(optional)</span>
       </label>
       <input
         id="business"
@@ -61,8 +62,25 @@ import { business, services, site } from "../config";
         <option>Several services / not sure</option>
       </select>
     </div>
+    <div class="field full" id="package-field" hidden>
+      <label for="package">Preferred package</label>
+      <select id="package" name="package" disabled>
+        <option value="">Please select</option>
+        {monthlyPackages.map((plan) => (
+          <option value={plan.name}>
+            {plan.name} · £{plan.price} per month
+          </option>
+        ))}
+        <option value="Help me choose">Help me choose</option>
+      </select>
+      <span class="contact-note">
+        For Monthly Financial Health Reports &amp; Business Advisory.
+      </span>
+    </div>
     <div class="field full">
-      <label for="message">How can we help?</label>
+      <label for="message" id="message-label">
+        How can we help?
+      </label>
       <textarea
         id="message"
         name="message"
@@ -122,6 +140,7 @@ import { business, services, site } from "../config";
 </form>
 <script>
   import { createEmailDraft, submitEnquiry } from "../lib/enquiry";
+  import { financialHealth, monthlyPackages } from "../data/financial-health";
   const form = document.querySelector<HTMLFormElement>("#enquiry");
   const select = document.querySelector<HTMLSelectElement>("#service");
   const requested = new URLSearchParams(location.search).get("service");
@@ -131,6 +150,45 @@ import { business, services, site } from "../config";
     [...select.options].some((o) => o.value === requested)
   )
     select.value = requested;
+  const packageSelect = document.querySelector<HTMLSelectElement>("#package");
+  const packageField = document.querySelector<HTMLElement>("#package-field");
+  const businessField = document.querySelector<HTMLInputElement>("#business");
+  const params = new URLSearchParams(location.search);
+  function updateReportingFields() {
+    const reporting = select?.value === financialHealth.title;
+    if (packageField) packageField.hidden = !reporting;
+    if (packageSelect) {
+      packageSelect.disabled = !reporting;
+      packageSelect.required = reporting;
+    }
+    if (businessField) businessField.required = reporting;
+    document
+      .querySelector("#business-optional")
+      ?.toggleAttribute("hidden", reporting);
+    const label = document.querySelector("#message-label");
+    if (label)
+      label.textContent = reporting
+        ? "Additional requirements"
+        : "How can we help?";
+  }
+  updateReportingFields();
+  select?.addEventListener("change", updateReportingFields);
+  const plan = params.get("package");
+  if (
+    packageSelect &&
+    !packageSelect.disabled &&
+    monthlyPackages.some((p) => p.name === plan)
+  )
+    packageSelect.value = plan!;
+  if (
+    select?.value === financialHealth.title &&
+    params.get("intent") === "sample"
+  ) {
+    const message = document.querySelector<HTMLTextAreaElement>("#message");
+    if (message && !message.value)
+      message.value =
+        "Please send me a sample financial health report and information about monthly reporting for my business.";
+  }
   form?.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;

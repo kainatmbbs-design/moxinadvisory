@@ -432,3 +432,6 @@ textarea { resize: vertical; min-height: 145px; }
   .review-card figcaption>span { font-size: 10px; line-height: 1.4; margin-top: 3px; }
   .review-card>.text-link { grid-column: 1/-1; }
 }
+/* Keep footer contact links easy to activate with touch or keyboard. */
+.footer-top > div:nth-child(2) > p > a { display: inline-flex; align-items: center; min-height: 44px; }
+.skip-link:not(:focus) { clip-path: inset(50%); }

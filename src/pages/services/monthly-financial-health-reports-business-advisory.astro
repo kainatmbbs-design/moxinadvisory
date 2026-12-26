@@ -1,0 +1,277 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Button from "../../components/Button.astro";
+import FinancialDashboard from "../../components/FinancialDashboard.astro";
+import MonthlyPackages from "../../components/MonthlyPackages.astro";
+import {
+  financialHealth,
+  reportingAreas,
+  monthlyPackages,
+  advisoryHref,
+} from "../../data/financial-health";
+import { business, site } from "../../config";
+import "../../styles/financial-health.css";
+const faq = [
+  [
+    "What is included in a financial health report?",
+    "The report brings together trading results, cash balances, unpaid invoices and commentary within your chosen scope. The Essential package includes a monthly PDF summary; Business and Premium add deeper reporting and advisory support.",
+  ],
+  [
+    "Do these packages include bookkeeping or tax returns?",
+    "No. Prices assume complete and reconciled accounting records. Bookkeeping, tax submissions and historical corrections are quoted separately. We agree what is included and the total payable before work starts.",
+  ],
+  [
+    "Can I see a sample before deciding?",
+    "Yes. Download the fictional sample report below, explore the demonstration dashboard, or request a sample through the enquiry form. No client data is used.",
+  ],
+  [
+    "Can this work alongside my existing accountant?",
+    "We can discuss a reporting-only scope and how information will be shared with your permission. We will agree responsibilities before starting to avoid duplicating work.",
+  ],
+  [
+    "Is this a replacement for regulated financial advice?",
+    "This service supports business reporting, cash flow and operational decisions. It does not include investment advice, insurance advice, statutory audit or a guarantee of future performance.",
+  ],
+];
+---
+
+<Layout
+  title="Monthly management accounts UK & financial health reports"
+  description="Monthly financial health reports for small businesses, management accounts and cash flow analysis. Explore £99, £199 and £299 monthly reporting and advisory packages."
+>
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "@id": new URL(`${financialHealth.path}#service`, site.origin).href,
+      name: financialHealth.title,
+      serviceType: "Management accounts and business financial reporting",
+      url: new URL(financialHealth.path, site.origin).href,
+      provider: { "@id": new URL("/#business", site.origin).href },
+      areaServed: { "@type": "Country", name: "United Kingdom" },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Monthly reporting packages",
+        itemListElement: monthlyPackages.map((p) => ({
+          "@type": "Offer",
+          name: p.name,
+          priceCurrency: "GBP",
+          price: p.price,
+          description: `${p.features.join("; ")}. Monthly price assumes complete and reconciled records. Any applicable VAT and software charges confirmed in your quote.`,
+          url: new URL(`${financialHealth.path}#monthly-packages`, site.origin)
+            .href,
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price: p.price,
+            priceCurrency: "GBP",
+            unitText: "month",
+          },
+        })),
+      },
+    })}
+  />
+  <section class="page-hero container advisory-hero">
+    <p class="breadcrumb">
+      <a href="/services/">Services</a> / Monthly reporting & advisory
+    </p>
+    <p class="eyebrow">A CLEARER VIEW OF YOUR BUSINESS</p>
+    <h1>Monthly Financial Health Reports & Business Advisory</h1>
+    <p class="lead">
+      Understand what your business earns, where the money goes and what needs
+      attention next. Monthly management accounts UK businesses can use, with
+      practical explanations and an agreed action plan.
+    </p>
+    <div class="actions">
+      <Button href={advisoryHref()}>Get a Personalised Quote</Button>
+      <Button href="#monthly-packages" secondary>
+        View Monthly Packages
+      </Button>
+    </div>
+    <a class="text-link" href={advisoryHref("", "sample")}>
+      Request a Sample Report <span aria-hidden="true">→</span>
+    </a>
+    <div class="advisory-hero-strip">
+      <span>Monthly reporting</span>
+      <span>Cash flow visibility</span>
+      <span>Practical business decisions</span>
+    </div>
+  </section>
+  <section class="section container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">BEYOND THE SALES FIGURE</p>
+        <h2>
+          Understand the result.
+          <br />
+          Decide what comes next.
+        </h2>
+      </div>
+      <p>
+        Financial health reports for small businesses bring profitability,
+        spending and cash into one conversation. Useful for sole traders,
+        contractors, growing businesses and small limited companies.
+      </p>
+    </div>
+    <div class="reporting-areas">
+      {reportingAreas.map((area) => (
+        <article>
+          <svg
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d={area.icon} />
+          </svg>
+          <div>
+            <h3>{area.title}</h3>
+            <p>{area.text}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <FinancialDashboard />
+  <section class="section container sample-report-section" id="sample-report">
+    <div>
+      <p class="eyebrow">A REPORT YOU CAN READ, SAVE AND DISCUSS</p>
+      <h2>
+        See what a useful
+        <br />
+        monthly report looks like.
+      </h2>
+      <p>
+        Download our branded sample for Example Trading Ltd. It includes a
+        financial summary, trends, a budget comparison and a practical action
+        plan.
+      </p>
+      <p class="contact-note">
+        All company details and figures in the report are fictional. The sample
+        illustrates reporting content; your agreed package determines the work
+        and format provided.
+      </p>
+      <div class="actions">
+        <a class="button" href={financialHealth.report} download>
+          Download Sample Report <span>PDF</span>
+        </a>
+        <a class="text-link" href={advisoryHref("", "sample")}>
+          Request a Sample Report
+        </a>
+      </div>
+    </div>
+    <aside class="sample-cover">
+      <p>
+        MOXIN STERLING
+        <br />
+        ADVISORY
+      </p>
+      <span class="sample-divider"></span>
+      <h3>
+        Financial
+        <br />
+        health report
+      </h3>
+      <p>
+        Example Trading Ltd
+        <br />
+        June 2026
+      </p>
+      <span class="demo-badge">FICTIONAL SAMPLE</span>
+      <p>Results. Context. Next steps.</p>
+    </aside>
+  </section>
+  <MonthlyPackages />
+  <section class="section advisory-routine">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">A SIMPLE MONTHLY ROUTINE</p>
+          <h2>From records to recommendations.</h2>
+        </div>
+        <p>
+          Looking for the reporting support of an outsourced finance department
+          in the UK? Start with a defined reporting scope, rather than a
+          full-time hire.
+        </p>
+      </div>
+      <ol class="reporting-process">
+        <li>
+          <h3>Agree the scope</h3>
+          <p>
+            Discuss your business, records and package. Confirm the work,
+            responsibilities and total fee.
+          </p>
+        </li>
+        <li>
+          <h3>Prepare the view</h3>
+          <p>
+            Share complete, reconciled records securely. We prepare the
+            reporting and identify questions.
+          </p>
+        </li>
+        <li>
+          <h3>Review and act</h3>
+          <p>
+            Read the commentary and, where included, discuss the figures. Agree
+            practical priorities for the next month.
+          </p>
+        </li>
+      </ol>
+      <p class="advisory-context">
+        If you are comparing options for an affordable management accountant in
+        the UK or a virtual finance manager in the UK, our packages offer a
+        clear starting point. Our business financial advisory services focus on
+        reporting and operational decisions. Cash flow management services can
+        include reviewing expected receipts, supplier payments and forecast
+        assumptions within an agreed scope.
+      </p>
+      <p class="contact-note">
+        Need help getting your records ready? Explore{" "}
+        <a href="/services/bookkeeping/">bookkeeping support</a> or our existing{" "}
+        <a href="/services/management-accounts-cash-flow/">
+          management accounts and cash-flow planning service
+        </a>
+        .
+      </p>
+    </div>
+  </section>
+  <section class="section container split">
+    <div>
+      <p class="eyebrow">BEFORE WE BEGIN</p>
+      <h2>
+        Your questions,
+        <br />
+        answered clearly.
+      </h2>
+      <a class="text-link" href={`mailto:${business.email}`}>
+        {business.email}
+      </a>
+    </div>
+    <div class="faq-list">
+      {faq.map(([q, a]) => (
+        <details>
+          <summary>{q}</summary>
+          <p>{a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+  <section class="container advisory-closing">
+    <div>
+      <p class="eyebrow">YOUR NEXT STEP</p>
+      <h2>
+        Make your figures part
+        <br />
+        of the conversation.
+      </h2>
+      <p>Tell us about your business and the reporting you need.</p>
+    </div>
+    <Button href={advisoryHref()}>Get a Personalised Quote</Button>
+  </section>
+</Layout>

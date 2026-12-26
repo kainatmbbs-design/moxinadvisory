@@ -1,4 +1,6 @@
 ---
+import MonthlyPackages from '../components/MonthlyPackages.astro';
+import '../styles/financial-health.css';
 import Layout from '../layouts/Layout.astro';
 import Button from '../components/Button.astro';
 import Invitation from '../components/Invitation.astro';
@@ -23,5 +25,6 @@ import { packages, serviceFees } from '../data/pricing';
     <div class="fee-list">{serviceFees.map(service=><article class="fee-row"><div><h3>{service.name}</h3><p>{service.note}</p></div><div class="fee-amount"><strong>{service.fee}</strong><span>{service.unit}</span></div></article>)}</div>
     <div class="notice pricing-explanation"><h3>What your quote will cover</h3><p>These are guide prices, not a binding quote. Your written quote will confirm the agreed services and total payable, including any applicable VAT and software charges, before you commit.</p><p>If a service is included in your monthly package, it is not automatically charged again as a separate service. Catch-up work, complex transactions and additional requirements are priced separately by agreement.</p></div>
   </section>
+  <MonthlyPackages />
   <Invitation />
 </Layout>

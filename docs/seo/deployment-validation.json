@@ -1,0 +1,10 @@
+{
+  "source_commit": "b5ac79430ba50206318c2aab1112c54aeacabe7e",
+  "publishing_commit": "1d6f08c244f03bf4d4859ca4d5e5f2d401b13e8b",
+  "previous_publishing_commit": "64e64f06ff85e56750acf9e4d40672984ea4a49b",
+  "run_url": "https://github.com/kainatmbbs-design/moxinadvisory/actions/runs/52395136841",
+  "run_number": 21,
+  "status": "Success",
+  "duration": "56s",
+  "verification": "Actual GitHub Pages run summary shows the publishing SHA and Success; the actions listing remained cached as Queued. Direct live domain inspection blocked by environment policy."
+}

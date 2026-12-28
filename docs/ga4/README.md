@@ -1,6 +1,6 @@
 # GA4 activation and event measurement
 
-Measurement ID: **G-XS4043F1BR**, supplied by the owner. This public identifier is committed as the default so production rebuilds retain the integration. Set `PUBLIC_GA_MEASUREMENT_ID=` explicitly to disable analytics in a staging/local build. The identifier is not a secret. The site's existing design, domain, metadata, canonical URLs and 29-URL sitemap are preserved.
+Measurement ID: **G-XS4043F1BR**, supplied by the owner. This public identifier is committed as the default so production rebuilds retain the integration. Set `PUBLIC_GA_MEASUREMENT_ID=` explicitly to disable analytics in a staging/local build. The identifier is not a secret. The site's existing design, domain, metadata, canonical URLs and 29-URL sitemap are preserved. Future rebuilds must use `feat/ga4-live-tracking` or a successor containing this branch; the older `main` and SEO-only branches do not contain this activation.
 
 ## Consent and privacy design
 

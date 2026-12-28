@@ -1,0 +1,9 @@
+{
+  "type_check": "0 errors, 0 warnings, 0 hints",
+  "unit_tests": "7 existing/new test files passed",
+  "production_build": "32 HTML documents: 31 website pages plus isolated noindex transport",
+  "regression": "31 pages at 375, 768 and 1440 pixels; navigation, enquiries, dashboard, PDF and representative accessibility checks passed",
+  "seo": "29 indexable sitemap URLs, 1026 local links, zero errors/advisories",
+  "production_manifest": "Final rebuild hash-matched all 60 tested output files",
+  "google_transport": "Mocked during browser tests; direct loader check blocked by CONNECT 403; account receipt unverified"
+}

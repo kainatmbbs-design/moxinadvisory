@@ -1,0 +1,10 @@
+{
+  "measurement_id": "G-XS4043F1BR",
+  "source_commit": "38e0a352cf6aa4ebdee7c8c326f561889982454c",
+  "publishing_commit": "84d3867f9a69fa6d2e97a820c752c1b0a90635ed",
+  "previous_publishing_commit": "1d6f08c244f03bf4d4859ca4d5e5f2d401b13e8b",
+  "run_url": "https://github.com/kainatmbbs-design/moxinadvisory/actions/runs/52402559326",
+  "status": "Success",
+  "duration": "33s",
+  "evidence": "Actual GitHub Pages run summary shows publishing SHA and Success; direct live-domain and Google account receipt not independently accessible."
+}

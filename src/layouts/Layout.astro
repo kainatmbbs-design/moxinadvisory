@@ -1,19 +1,25 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import AnalyticsConsent from "../components/AnalyticsConsent.astro";
+import regularFont from "@fontsource/poppins/files/poppins-latin-400-normal.woff2?url";
+import boldFont from "@fontsource/poppins/files/poppins-latin-700-normal.woff2?url";
 import { business, site, socialLinks } from "../config";
 import "@fontsource/poppins/latin-400.css";
 import "@fontsource/poppins/latin-500.css";
 import "@fontsource/poppins/latin-600.css";
 import "@fontsource/poppins/latin-700.css";
 import "../styles/global.css";
+import "../styles/seo.css";
 interface Props {
   title: string;
   description: string;
   noindex?: boolean;
 }
 const { title, description, noindex = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, site.origin).href;
+const canonical = new URL(Astro.url.pathname === "/404/" ? "/404.html" : Astro.url.pathname, site.origin).href;
+const breadcrumbs = [{name:"Home",path:"/"}, ...(Astro.url.pathname.startsWith('/services/') && Astro.url.pathname !== '/services/' ? [{name:"Services",path:"/services/"}] : Astro.url.pathname.startsWith('/insights/') && Astro.url.pathname !== '/insights/' ? [{name:"Insights",path:"/insights/"}] : []), ...(Astro.url.pathname !== '/' ? [{name:title,path:Astro.url.pathname}] : [])];
+const safeJson = (value: unknown) => JSON.stringify(value).replaceAll('<','\\u003c');
 ---
 
 <!doctype html>
@@ -24,6 +30,8 @@ const canonical = new URL(Astro.url.pathname, site.origin).href;
       document.documentElement.classList.add("js");
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={regularFont} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={boldFont} as="font" type="font/woff2" crossorigin="anonymous" />
     <title>{title} | {business.displayName}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -34,6 +42,7 @@ const canonical = new URL(Astro.url.pathname, site.origin).href;
       }
     />
     <meta name="theme-color" content="#08233F" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_GB" />
@@ -42,17 +51,18 @@ const canonical = new URL(Astro.url.pathname, site.origin).href;
     <meta property="og:url" content={canonical} />
     <meta
       property="og:image"
-      content={new URL("/moxin-logo.png", site.origin).href}
+      content={new URL("/social-preview.png", site.origin).href}
     />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta
       property="og:image:alt"
       content="Moxin Sterling Advisory official logo"
     />
     <script
       type="application/ld+json"
-      set:html={JSON.stringify({
+      set:html={safeJson({
         "@context": "https://schema.org",
-        "@type": "AccountingService",
+        "@type": ["AccountingService", "Organization"],
         "@id": new URL("/#business", site.origin).href,
         logo: new URL("/moxin-logo-640.webp", site.origin).href,
         image: new URL("/moxin-logo-640.webp", site.origin).href,
@@ -66,6 +76,7 @@ const canonical = new URL(Astro.url.pathname, site.origin).href;
         founder: { "@type": "Person", name: business.founder },
       })}
     />
+    {Astro.url.pathname !== '/' && <script type="application/ld+json" set:html={safeJson({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:breadcrumbs.map((crumb,index)=>({'@type':'ListItem',position:index+1,name:crumb.name,item:new URL(crumb.path,site.origin).href}))})} />}
   </head>
   <body>
     <a class="skip-link" href="#main">
@@ -73,9 +84,11 @@ const canonical = new URL(Astro.url.pathname, site.origin).href;
     </a>
     <Header />
     <main id="main">
+      {Astro.url.pathname !== '/' && <nav class="container seo-breadcrumb" aria-label="Breadcrumb"><ol>{breadcrumbs.map((crumb,index)=><li>{index<breadcrumbs.length-1 ? <a href={crumb.path}>{crumb.name}</a> : <span aria-current="page">{crumb.name}</span>}</li>)}</ol></nav>}
       <slot />
     </main>
     <Footer />
+    <AnalyticsConsent />
     <a class="whatsapp-float" href={business.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Chat with Moxin Sterling Advisory on WhatsApp (opens in a new tab)">
       <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-13.3 7.9L3 21l1.6-4.7A9 9 0 1 1 21 11.5Z"/><path d="M8 7.5c-.8.6-.5 2 .4 3.5s2.5 3.1 4.1 3.8c1.5.6 2.8.5 3.3-.5l.4-1-2.6-1.3-.9 1c-1.3-.6-2.3-1.6-2.9-2.9l.8-.8-1.3-2.5Z"/></svg>
       <span>Chat on WhatsApp</span>

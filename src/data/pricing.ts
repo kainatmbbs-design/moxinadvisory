@@ -82,6 +82,15 @@ export const legacyPackageNames: Record<string, string> = {
 export function packageCoverage(slug: string) {
   const [, business, premium] = packages;
   switch (slug) {
+    case "sole-trader-accounting":
+      return { label: "Straightforward sole trader records", plans: [packages[0]], note: "MSA Essential covers straightforward sole-trader bookkeeping up to 50 monthly transactions. Self Assessment and other tax returns are quoted separately." };
+    case "small-business-accounting":
+    case "limited-company-accounting":
+    case "restaurant-takeaway-accounting":
+    case "monthly-management-accounts":
+      return { label: "Monthly reporting options", plans: [business, premium], note: "These packages cover up to 100 monthly transactions. Higher volumes, payroll, tax returns, year-end accounts and complex VAT work require separate quotes. Standalone reporting uses complete, reconciled records." };
+    case "cash-flow-forecasting-business-advisory":
+      return { label: "Ongoing planning support", plans: [premium], note: "MSA Premium includes defined forecasting and advisory support with the Business reporting allowance. A standalone forecast or different advisory scope is quoted separately." };
     case "bookkeeping":
       return {
         label: "Monthly package options",

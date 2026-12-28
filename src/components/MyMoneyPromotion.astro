@@ -1,0 +1,8 @@
+---
+interface Props { full?: boolean }
+const { full = false } = Astro.props;
+---
+<section class="container section seo-app" aria-labelledby="my-money-heading">
+  <div><p class="eyebrow">MY MONEY · ANDROID PERSONAL FINANCE APP</p><h2 id="my-money-heading">Make everyday money easier to organise.</h2><p>Track expenses offline, plan a budget and organise your personal finances without connecting a bank account. My Money is a practical companion for your own money routine.</p><p class="contact-note">A personal finance tool, separate from our accountancy services. It does not replace business records, tax advice or Making Tax Digital-compatible filing software.</p></div>
+  <div><a class="button" href="https://play.google.com/store/apps/details?id=com.moxinadvisory.mymoney" data-analytics="app_store_click">Get My Money on Google Play <span aria-hidden="true">↗</span></a>{!full && <p><a class="text-link" href="/my-money/">Explore the My Money app</a></p>}<p><a href="/my-money-privacy/">App privacy information</a></p></div>
+</section>

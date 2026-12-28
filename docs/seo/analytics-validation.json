@@ -1,0 +1,13 @@
+{
+  "build": "Isolated local test ID G-TEST123; Google loader mocked, no real collection",
+  "before_choice": "no Google requests",
+  "reject_persists": "passed",
+  "accept": "one loader request, mocked",
+  "email_draft": "one contact_intent; no generate_lead",
+  "failed_form": "no lead",
+  "accepted_form": "one generate_lead",
+  "form_and_query_pii": "excluded from event payloads",
+  "withdrawal": "cookies removed and no reload request to Google",
+  "expired_choice": "asks again, no automatic collection",
+  "consent_a11y_violations": []
+}

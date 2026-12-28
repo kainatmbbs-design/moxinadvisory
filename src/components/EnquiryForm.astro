@@ -165,6 +165,7 @@ import { business, services, site } from "../config";
   </noscript>
 </form>
 <script>
+  import { trackEnquiry } from "../lib/analytics";
   import { createEmailDraft, submitEnquiry } from "../lib/enquiry";
   import { financialHealth } from "../data/financial-health";
   import { packages, legacyPackageNames } from "../data/pricing";
@@ -249,6 +250,10 @@ import { business, services, site } from "../config";
       message.value =
         "Please send me a sample financial health report and information about monthly reporting for my business.";
   }
+  if (params.get("intent") === "consultation") {
+    const message = document.querySelector<HTMLTextAreaElement>("#message");
+    if (message && !message.value) message.value = "I would like to arrange an introductory consultation. Please contact me to agree a suitable time.";
+  }
   form?.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
@@ -267,11 +272,13 @@ import { business, services, site } from "../config";
     if (!form.dataset.endpoint) {
       const draft = document.createElement("a");
       draft.href = createEmailDraft(form.dataset.email!, data);
+      draft.dataset.analytics = "email_draft_transport";
       draft.target = "_blank";
       draft.rel = "noopener noreferrer";
       document.body.append(draft);
       draft.click();
       draft.remove();
+      trackEnquiry("email_draft_opened");
       status.textContent =
         "Email draft requested. Please review and send it in your email app. If no draft opens, use the email link on this page. Your text remains here.";
       return;
@@ -280,6 +287,7 @@ import { business, services, site } from "../config";
     status.textContent = "Submitting your enquiry…";
     try {
       await submitEnquiry(form.dataset.endpoint, data);
+      trackEnquiry("form_accepted");
       status.textContent =
         "Your enquiry was accepted by the form service. Thank you for getting in touch.";
     } catch {

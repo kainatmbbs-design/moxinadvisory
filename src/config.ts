@@ -1,5 +1,6 @@
 import { primaryServices } from "./data/business-services";
 import { financialHealth } from "./data/financial-health";
+import { additionalServices } from "./data/seo-services";
 export const business = {
   name: "Moxin Sterling Advisory",
   displayName: "Moxin Sterling Advisory",
@@ -22,6 +23,7 @@ export const site = {
   origin: import.meta.env.SITE_ORIGIN || "https://moxinadvisory.com",
   indexing: import.meta.env.PUBLIC_INDEXING !== "false",
   formEndpoint: import.meta.env.PUBLIC_FORM_ENDPOINT || "",
+  gaMeasurementId: /^G-[A-Z0-9]+$/.test(import.meta.env.PUBLIC_GA_MEASUREMENT_ID || "") ? import.meta.env.PUBLIC_GA_MEASUREMENT_ID : "",
 };
 export const navigation = [
   { label: "Services", href: "/services/" },
@@ -181,4 +183,5 @@ const existingServices = [
 export const services = [
  ...existingServices.map(service=>primaryServices.find(item=>item.slug===service.slug) || service),
  ...primaryServices.filter(service=>!existingServices.some(item=>item.slug===service.slug)),
+ ...additionalServices,
 ];

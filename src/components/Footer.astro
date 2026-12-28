@@ -1,7 +1,7 @@
 ---
 import { financialHealth } from "../data/financial-health";
 import SocialLinks from "./SocialLinks.astro";
-import { business } from "../config";
+import { business, site } from "../config";
 ---
 
 <footer class="footer">
@@ -34,6 +34,9 @@ import { business } from "../config";
       <a href="/who-we-help/">Who we help</a>
       <a href="/about/">About the firm</a>
       <a href="/contact/">Contact</a>
+      <a href="/areas-we-serve/">Areas we serve</a>
+      <a href="/insights/">Business insights</a>
+      <a href="/my-money/">My Money Android app</a>
     </div>
   </div>
   <div class="container footer-bottom">
@@ -43,6 +46,7 @@ import { business } from "../config";
     <div>
       <a href="/privacy/">Website privacy</a>
       <a href="/my-money-privacy/">My Money app privacy</a>
+      {site.gaMeasurementId && <button type="button" class="analytics-settings" data-analytics-settings>Analytics preferences</button>}
     </div>
   </div>
 </footer>

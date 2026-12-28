@@ -1,0 +1,8 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { insights } from "../../data/insights";
+---
+<Layout title="Small Business Accounting & Tax Guides" description="Practical UK guides to Self Assessment records, restaurant profit, cash flow and Making Tax Digital preparation. Explore useful checklists and official guidance.">
+  <section class="page-hero container"><p class="eyebrow">BUSINESS INSIGHTS</p><h1>Clear starting points for better financial conversations.</h1><p class="lead">Useful explanations for small businesses and self-employed people. Tax information is general; check current official guidance and obtain advice for your circumstances.</p></section>
+  <section class="section container"><div class="service-list">{insights.map(article=><a class="service-item" href={`/insights/${article.slug}/`}><div><h2>{article.title}</h2><p>{article.description}</p></div><span aria-hidden="true">→</span></a>)}</div></section>
+</Layout>

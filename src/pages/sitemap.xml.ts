@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { site, services } from "../config";
+import { insights } from "../data/insights";
 export const GET: APIRoute = () => {
   const paths = [
     "/",
@@ -9,6 +10,10 @@ export const GET: APIRoute = () => {
     "/about/",
     "/contact/",
     "/privacy/",
+    "/areas-we-serve/",
+    "/my-money/",
+    "/insights/",
+    ...insights.map(article=>`/insights/${article.slug}/`),
     ...services.map((s) => `/services/${s.slug}/`),
   ];
   const escape = (s: string) =>

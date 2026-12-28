@@ -1,4 +1,6 @@
 ---
+import ServiceEditorial from "../../components/ServiceEditorial.astro";
+import {seoServices} from "../../data/seo-services";
 import ServicePackages from "../../components/ServicePackages.astro";
 import {serviceBySlug} from "../../data/business-services";
 import {site} from "../../config";
@@ -16,25 +18,27 @@ export function getStaticPaths() {
 }
 const { service: s } = Astro.props;
 const offer=serviceBySlug(s.slug);
+const editorial=seoServices[s.slug];
+const faqs=editorial?.faqs || [[s.faq,s.answer],["How are fees agreed?","We agree the work, fee and responsibilities before starting, based on your records, volume and complexity."],["How do I get started?","Use our contact page to describe the support you need. We discuss a suitable scope and quote before work starts."]];
 ---
 
-<Layout title={s.title} description={s.description}>
+<Layout title={editorial?.title || s.title} description={editorial?.description || s.description}>
   {offer && <script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'Service',name:offer.title,url:new URL(`/services/${offer.slug}/`,site.origin).href,provider:{'@id':new URL('/#business',site.origin).href},areaServed:{'@type':'Country',name:'United Kingdom'},offers:{'@type':'Offer',name:offer.title,description:`${offer.fee} ${offer.unit}. ${offer.note}`,priceCurrency:'GBP',...(offer.minPrice===offer.maxPrice?{price:offer.minPrice}:{}),priceSpecification:offer.minPrice===offer.maxPrice?{'@type':'UnitPriceSpecification',price:offer.minPrice,priceCurrency:'GBP',unitText:offer.unit}:{'@type':'PriceSpecification',minPrice:offer.minPrice,maxPrice:offer.maxPrice,priceCurrency:'GBP'}}})}/>}
 
+  {!offer && <script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'Service','@id':new URL(`/services/${s.slug}/#service`,site.origin).href,name:s.title,description:editorial?.description || s.description,url:new URL(`/services/${s.slug}/`,site.origin).href,provider:{'@id':new URL('/#business',site.origin).href},areaServed:{'@type':'Country',name:'United Kingdom'}})} />}
   <section class="page-hero container">
-    <p class="breadcrumb">
-      <a href="/services/">Services</a> / {s.title}
-    </p>
+
     <p class="eyebrow">{s.short}</p>
-    <h1>{s.title}</h1>
-    <p class="lead">{s.description}</p>
+    <h1>{editorial?.heading || s.title}</h1>
+    <p class="lead">{editorial?.intro || s.description}</p>
     {offer && <><div class="service-fee-summary"><strong>{offer.fee}</strong><span>{offer.unit}</span></div><p class="service-scope-note">{offer.note}</p></>}
     <Button href={`/contact/?service=${encodeURIComponent(s.title)}`}>
       Request a tailored quote
     </Button>
     <a class="text-link service-plan-jump" href="#service-packages">View options and inclusions <span aria-hidden="true">↓</span></a>
   </section>
-  <section class="section container split">
+  <ServiceEditorial slug={s.slug} />
+  {s.slug !== "self-assessment" && <section class="section container split">
     <div class="prose">
       <h2 style="margin-top:0">Who this suits</h2>
       <p>{s.audience}</p>
@@ -79,31 +83,12 @@ const offer=serviceBySlug(s.slug);
         </span>
       </a>
     </aside>
-  </section>
+  </section>}
   <ServicePackages slug={s.slug} title={s.title} includes={s.includes} />
   <section class="container section" style="padding-top:0">
     <h2>Questions about {s.title.toLowerCase()}</h2>
     <div class="faq-list">
-      <details>
-        <summary>{s.faq}</summary>
-        <p>{s.answer}</p>
-      </details>
-      <details>
-        <summary>How are fees agreed?</summary>
-        <p>
-          We consider the work required, the volume and condition of your
-          records, and how often you need support. We agree the scope and fee
-          before starting. Request a tailored quote.
-        </p>
-      </details>
-      <details>
-        <summary>How do I get started?</summary>
-        <p>
-          Use the contact page to describe your business and the support you
-          need. An initial enquiry does not create an accountant-client
-          relationship. Work begins only after a separate agreement.
-        </p>
-      </details>
+      {faqs.map(([question,answer])=><details><summary>{question}</summary><p>{answer}</p></details>)}
     </div>
   </section>
   {s.slug === 'management-accounts-cash-flow' && <section class="section container"><h2>Looking for regular monthly support?</h2><p>Explore our <a href={financialHealth.path}>Monthly Financial Health Reports &amp; Business Advisory</a>, with sample reporting for £199 per month, or compare the MSA monthly packages.</p></section>}

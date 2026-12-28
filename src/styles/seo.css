@@ -1,0 +1,30 @@
+.seo-editorial { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 56px; }
+.seo-editorial h2 { font-size:clamp(1.5rem,2.3vw,2rem); letter-spacing:-.03em; }
+.seo-editorial p { margin-bottom:0; }
+.seo-deadline { background:#f7f3eb; border-left:4px solid var(--teal); padding:32px; margin-top:28px; }
+.seo-deadline h2 { font-size:clamp(1.6rem,2.7vw,2.4rem); }
+.seo-two-column,.seo-app { display:grid; grid-template-columns:1.2fr 1fr; gap:48px; align-items:start; }
+.seo-app { background:#eef3f5; padding:36px; margin-block:24px; align-items:center; }
+.seo-app h2 { font-size:clamp(1.6rem,2.6vw,2.2rem); }
+.seo-app p:last-child { margin-bottom:0; }
+.seo-link-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.seo-link-grid a { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:22px; background:#f7f5ef; color:var(--navy); text-decoration:none; font-weight:600; min-height:64px; }
+.seo-link-grid a:hover { text-decoration:underline; }
+.seo-area-note { margin-top:28px; }
+.seo-source-link,.seo-sources { font-size:14px; }
+.seo-breadcrumb { padding-top:16px; font-size:12px; color:var(--muted); }
+.seo-breadcrumb ol { display:flex; flex-wrap:wrap; list-style:none; gap:8px; margin:0; padding:0; }
+.seo-breadcrumb li+li:before { content:'/'; margin-right:8px; }
+.seo-article { max-width:820px; }
+.seo-article h2 { margin-top:40px; font-size:2rem; }
+.seo-article h3 { margin-top:28px; }
+.seo-article table { width:100%; border-collapse:collapse; }
+.seo-article td,.seo-article th { padding:14px; border:1px solid var(--border); text-align:left; }
+.analytics-panel { position:fixed; bottom:20px; left:20px; max-width:490px; width:calc(100% - 40px); z-index:100; background:white; border:1px solid var(--border); box-shadow:0 6px 30px #08233f26; padding:24px; border-radius:4px; }
+.analytics-panel[hidden] { display:none; }
+.analytics-panel p { font-size:13px; margin-bottom:14px; }
+.analytics-panel h2 { font-size:20px; margin-bottom:12px; letter-spacing:-.02em; }
+.analytics-panel .actions { gap:12px; margin-top:12px; }
+.analytics-panel button { min-height:44px; padding:12px 16px; }
+.analytics-settings { border:0; padding:0; background:transparent; color:inherit; text-decoration:underline; cursor:pointer; min-height:44px; font-size:12px; }
+@media(max-width:760px) { .seo-editorial,.seo-two-column,.seo-app { grid-template-columns:1fr; gap:24px; } .seo-link-grid { grid-template-columns:1fr; } .seo-deadline,.seo-app { padding:24px; } .seo-breadcrumb { padding-top:10px; } .seo-link-grid a { overflow-wrap:anywhere; } }

@@ -1,0 +1,42 @@
+---
+import { seoServices } from "../data/seo-services";
+import { services } from "../config";
+import MyMoneyPromotion from "./MyMoneyPromotion.astro";
+interface Props { slug: string }
+const { slug } = Astro.props;
+const content = seoServices[slug];
+---
+{content && <>
+  {slug === "self-assessment" && <section class="container section seo-deadline" aria-labelledby="deadline-heading">
+    <p class="eyebrow">2025/26 TAX YEAR · 6 APRIL 2025 TO 5 APRIL 2026</p>
+    <h2 id="deadline-heading">Online filing deadline: 31 January 2027</h2>
+    <p>The standard online Self Assessment filing deadline for 2025/26 is <strong>31 January 2027</strong>. Tax due is normally payable by that date too. If HMRC has given you a different deadline, follow the notice and check your HMRC record. Allow time to gather information, resolve questions and approve the return.</p>
+    <p><a href="https://www.gov.uk/self-assessment-tax-returns/deadlines">Check the current GOV.UK filing and payment deadlines</a>. If payments on account apply to you, check your HMRC statement for the amounts and due dates.</p>
+    <a class="button" href="/contact/?service=Self%20Assessment%20services&amp;intent=consultation">Discuss your 2025/26 return <span aria-hidden="true">→</span></a>
+  </section>}
+  <section class="section container seo-editorial" aria-label="Service details">
+    {content.sections.map(section => <article><h2>{section.heading}</h2><p>{section.text}</p>{section.items && <ul>{section.items.map(item=><li>{item}</li>)}</ul>}</article>)}
+  </section>
+  {slug === "self-assessment" && <>
+    <section class="section container seo-two-column">
+      <div><h2>Documents to prepare</h2><p>We agree the full checklist for your circumstances after engagement. Start by locating:</p><ul class="content-list">
+        <li>Sales invoices, platform earnings statements and business bank records.</li>
+        <li>Receipts and a summary of business expenses, with notes on mixed-use costs.</li>
+        <li>Employment and pension income documents, such as P60 or P45 information where relevant.</li>
+        <li>Rental income, property expense records and relevant agent statements.</li>
+        <li>Details of other reportable income, previous returns and HMRC correspondence.</li>
+      </ul><p>Do not upload or email sensitive documents with your initial enquiry. We agree secure sharing and authorisation separately.</p></div>
+      <div class="quote-box"><h2>From enquiry to submission</h2><ol class="content-list"><li><strong>Agree the scope.</strong> Tell us about income sources and record quality; receive a quote.</li><li><strong>Share records securely.</strong> Complete the agreed information and authorisation process.</li><li><strong>Review the calculation.</strong> We prepare the return, raise queries and explain the figures.</li><li><strong>Approve and submit.</strong> You review and authorise the return before the agreed submission. We explain the submission outcome and payment information available.</li></ol></div>
+    </section>
+    <section class="container section seo-sources"><h2>Official Self Assessment guidance</h2><p>Check HMRC guidance for your circumstances. General website information is not a substitute for individual advice.</p><ul>
+      <li><a href="https://www.gov.uk/self-assessment-tax-returns">Self Assessment tax returns and who needs to file</a></li>
+      <li><a href="https://www.gov.uk/expenses-if-youre-self-employed">Expenses if you are self-employed</a></li>
+      <li><a href="https://www.gov.uk/renting-out-a-property/paying-tax">Tax on rental income</a></li>
+      <li><a href="https://www.gov.uk/self-assessment-tax-returns/records-you-must-keep">Records you must keep</a></li>
+    </ul></section>
+  </>}
+  {slug === "vat" && <p class="container seo-source-link">Official guidance: <a href="https://www.gov.uk/vat-registration">VAT registration</a> and <a href="https://www.gov.uk/vat-record-keeping/making-tax-digital-for-vat">Making Tax Digital for VAT</a>.</p>}
+  {slug === "payroll" && <p class="container seo-source-link">Official guidance: <a href="https://www.gov.uk/running-payroll">Running payroll</a> and <a href="https://www.thepensionsregulator.gov.uk/en/employers">employer pension duties</a>.</p>}
+  {["self-assessment", "sole-trader-accounting", "bookkeeping"].includes(slug) && <MyMoneyPromotion />}
+  <section class="container section"><h2>Related support</h2><div class="seo-link-grid">{content.related.map(slug => {const service=services.find(s=>s.slug===slug); return service && <a href={`/services/${slug}/`}>{service.title}<span aria-hidden="true">→</span></a>})}</div><p class="seo-area-note">Based in Bangor, supporting clients remotely across the UK. <a href="/areas-we-serve/">Explore support for Gwynedd, Anglesey, North Wales and Chester</a>.</p></section>
+</>}

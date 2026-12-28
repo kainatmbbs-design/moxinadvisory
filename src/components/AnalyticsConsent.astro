@@ -1,0 +1,14 @@
+---
+import { site } from "../config";
+---
+{site.gaMeasurementId && <>
+  <section id="analytics-consent" class="analytics-panel" role="region" aria-labelledby="analytics-consent-heading" data-measurement-id={site.gaMeasurementId} hidden>
+    <h2 id="analytics-consent-heading">Optional analytics</h2>
+    <p>With your permission, Google Analytics helps us understand page visits and enquiry actions. It is optional. We do not send form contents to analytics. Read our <a href="/privacy/#analytics">analytics privacy information</a>.</p>
+    <div class="actions"><button type="button" class="button" id="accept-analytics">Accept analytics</button><button type="button" class="button secondary" id="reject-analytics">Reject analytics</button></div>
+  </section>
+  <script>
+    import { initialiseAnalytics } from "../lib/analytics";
+    initialiseAnalytics();
+  </script>
+</>}

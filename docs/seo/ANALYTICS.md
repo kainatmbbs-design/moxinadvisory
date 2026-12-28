@@ -1,3 +1,5 @@
+> Activation update: the owner has now supplied G-XS4043F1BR. See [the current GA4 implementation](../ga4/README.md). The remaining text records the earlier preparation stage.
+
 # GA4 and enquiry measurement
 
 Status: prepared, disabled in production. The owner confirmed no GA4 property has been created. No measurement ID has been invented. No Google Analytics request, analytics cookie or consent-preference storage is created in the production build without an ID.

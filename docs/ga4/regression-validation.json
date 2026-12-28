@@ -1,0 +1,106 @@
+{
+  "pages": 31,
+  "widths": [
+    375,
+    768,
+    1440
+  ],
+  "overflow": "none",
+  "image_loading": "passed",
+  "mobile_navigation": "passed",
+  "faqs": "keyboard passed",
+  "service_prefill": "passed",
+  "email_draft": "passed; no delivery claimed",
+  "dashboard": "month selection passed",
+  "sample_pdf": "passed",
+  "no_js": "passed",
+  "third_party_requests": [],
+  "javascript_errors": [],
+  "accessibility": [
+    {
+      "path": "/",
+      "violations": []
+    },
+    {
+      "path": "/services/self-assessment/",
+      "violations": []
+    },
+    {
+      "path": "/services/restaurant-takeaway-accounting/",
+      "violations": []
+    },
+    {
+      "path": "/areas-we-serve/",
+      "violations": []
+    },
+    {
+      "path": "/my-money/",
+      "violations": []
+    },
+    {
+      "path": "/insights/making-tax-digital-records-software/",
+      "violations": []
+    },
+    {
+      "path": "/contact/",
+      "violations": []
+    }
+  ],
+  "local_lab_observations": [
+    {
+      "path": "/",
+      "width": 375,
+      "lcp": 960,
+      "cls": 0.009928859833795014
+    },
+    {
+      "path": "/services/self-assessment/",
+      "width": 375,
+      "lcp": 124,
+      "cls": 0
+    },
+    {
+      "path": "/services/restaurant-takeaway-accounting/",
+      "width": 375,
+      "lcp": 128,
+      "cls": 0
+    },
+    {
+      "path": "/",
+      "width": 768,
+      "lcp": 252,
+      "cls": 0
+    },
+    {
+      "path": "/services/self-assessment/",
+      "width": 768,
+      "lcp": 164,
+      "cls": 0
+    },
+    {
+      "path": "/services/restaurant-takeaway-accounting/",
+      "width": 768,
+      "lcp": 160,
+      "cls": 0
+    },
+    {
+      "path": "/",
+      "width": 1440,
+      "lcp": 236,
+      "cls": 0
+    },
+    {
+      "path": "/services/self-assessment/",
+      "width": 1440,
+      "lcp": 156,
+      "cls": 0
+    },
+    {
+      "path": "/services/restaurant-takeaway-accounting/",
+      "width": 1440,
+      "lcp": 200,
+      "cls": 0
+    }
+  ],
+  "lab_limits": "Unthrottled local Chromium. LCP/CLS observations are not field Core Web Vitals; INP not measured."
+}

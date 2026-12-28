@@ -10,6 +10,6 @@ const { article } = Astro.props;
   <section class="page-hero container"><p class="eyebrow">PRACTICAL BUSINESS GUIDANCE</p><h1>{article.title}</h1><p class="lead">{article.intro}</p></section>
   <article class="container section seo-article">{article.sections.map(section=><section><h2>{section.heading}</h2>{section.paragraphs.map(text=><p>{text}</p>)}{section.items.length>0 && <ul class="content-list">{section.items.map(text=><li>{text}</li>)}</ul>}</section>)}
     {article.sources.length>0 && <section class="seo-sources"><h2>Official guidance</h2><ul>{article.sources.map(([label,url])=><li><a href={url}>{label}</a></li>)}</ul><p>Check the guidance that applies to you and any notice HMRC has issued. General information does not determine your individual tax position.</p></section>}
-    <section><h2>Discuss the support you need</h2><ul>{article.links.map(([label,url])=><li><a href={url}>{label}</a></li>)}</ul><a class="button" href="/contact/">Request a consultation <span aria-hidden="true">→</span></a></section>
+    <section><h2>Discuss the support you need</h2><ul>{article.links.map(([label,url])=><li><a href={url}>{label}</a></li>)}</ul><a class="button" data-analytics="consultation_request" href="/contact/?intent=consultation">Request a consultation <span aria-hidden="true">→</span></a></section>
   </article>
 </Layout>

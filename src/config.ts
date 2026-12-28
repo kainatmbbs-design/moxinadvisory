@@ -19,11 +19,12 @@ export const socialLinks = [
   { label: "Facebook", url: "https://www.facebook.com/profile.php?id=61595915137610" },
   { label: "LinkedIn", url: "https://www.linkedin.com/company/moxin-advisory/" },
 ];
+const gaMeasurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? "G-XS4043F1BR";
 export const site = {
   origin: import.meta.env.SITE_ORIGIN || "https://moxinadvisory.com",
   indexing: import.meta.env.PUBLIC_INDEXING !== "false",
   formEndpoint: import.meta.env.PUBLIC_FORM_ENDPOINT || "",
-  gaMeasurementId: /^G-[A-Z0-9]+$/.test(import.meta.env.PUBLIC_GA_MEASUREMENT_ID || "") ? import.meta.env.PUBLIC_GA_MEASUREMENT_ID : "",
+  gaMeasurementId: /^G-[A-Z0-9]+$/.test(gaMeasurementId) ? gaMeasurementId : "",
 };
 export const navigation = [
   { label: "Services", href: "/services/" },

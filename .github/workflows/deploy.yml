@@ -20,7 +20,7 @@ jobs:
       ASTRO_TELEMETRY_DISABLED: "1"
       SITE_ORIGIN: ${{ vars.SITE_ORIGIN || 'https://moxinadvisory.com' }}
       PUBLIC_INDEXING: ${{ vars.PUBLIC_INDEXING || 'true' }}
-      PUBLIC_GA_MEASUREMENT_ID: ${{ vars.PUBLIC_GA_MEASUREMENT_ID }}
+      PUBLIC_GA_MEASUREMENT_ID: ${{ vars.PUBLIC_GA_MEASUREMENT_ID || 'G-XS4043F1BR' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6

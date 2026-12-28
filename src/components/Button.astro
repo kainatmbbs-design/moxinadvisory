@@ -2,11 +2,12 @@
 interface Props {
   href: string;
   secondary?: boolean;
+  analytics?: "consultation_request";
 }
-const { href, secondary = false } = Astro.props;
+const { href, secondary = false, analytics } = Astro.props;
 ---
 
-<a href={href} class:list={["button", { secondary }]}>
+<a href={href} data-analytics={analytics} class:list={["button", { secondary }]}>
   <slot />
   <span aria-hidden="true">
     <svg

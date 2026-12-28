@@ -12,7 +12,7 @@ const content = seoServices[slug];
     <h2 id="deadline-heading">Online filing deadline: 31 January 2027</h2>
     <p>The standard online Self Assessment filing deadline for 2025/26 is <strong>31 January 2027</strong>. Tax due is normally payable by that date too. If HMRC has given you a different deadline, follow the notice and check your HMRC record. Allow time to gather information, resolve questions and approve the return.</p>
     <p><a href="https://www.gov.uk/self-assessment-tax-returns/deadlines">Check the current GOV.UK filing and payment deadlines</a>. If payments on account apply to you, check your HMRC statement for the amounts and due dates.</p>
-    <a class="button" href="/contact/?service=Self%20Assessment%20services&amp;intent=consultation">Discuss your 2025/26 return <span aria-hidden="true">→</span></a>
+    <a class="button" data-analytics="consultation_request" href="/contact/?service=Self%20Assessment%20services&amp;intent=consultation">Discuss your 2025/26 return <span aria-hidden="true">→</span></a>
   </section>}
   <section class="section container seo-editorial" aria-label="Service details">
     {content.sections.map(section => <article><h2>{section.heading}</h2><p>{section.text}</p>{section.items && <ul>{section.items.map(item=><li>{item}</li>)}</ul>}</article>)}

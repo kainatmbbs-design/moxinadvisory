@@ -254,8 +254,15 @@ import { business, services, site } from "../config";
     const message = document.querySelector<HTMLTextAreaElement>("#message");
     if (message && !message.value) message.value = "I would like to arrange an introductory consultation. Please contact me to agree a suitable time.";
   }
+  let submitting = false;
+  let accepted = false;
+  let attempt = 0;
+  let lastDraft = -Infinity;
+  form?.addEventListener("input", () => { accepted = false; });
+  form?.addEventListener("change", () => { accepted = false; });
   form?.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (submitting || accepted) return;
     if (!form.reportValidity()) return;
     const status = form.querySelector<HTMLElement>("#form-status")!;
     const button = form.querySelector<HTMLButtonElement>(
@@ -270,6 +277,8 @@ import { business, services, site } from "../config";
       return;
     }
     if (!form.dataset.endpoint) {
+      if (performance.now() - lastDraft < 1000) return;
+      lastDraft = performance.now();
       const draft = document.createElement("a");
       draft.href = createEmailDraft(form.dataset.email!, data);
       draft.dataset.analytics = "email_draft_transport";
@@ -278,22 +287,25 @@ import { business, services, site } from "../config";
       document.body.append(draft);
       draft.click();
       draft.remove();
-      trackEnquiry("email_draft_opened");
+      trackEnquiry("email_draft_opened", `draft-${++attempt}`);
       status.textContent =
         "Email draft requested. Please review and send it in your email app. If no draft opens, use the email link on this page. Your text remains here.";
       return;
     }
     button.disabled = true;
+    submitting = true;
     status.textContent = "Submitting your enquiry…";
     try {
       await submitEnquiry(form.dataset.endpoint, data);
-      trackEnquiry("form_accepted");
+      accepted = true;
+      trackEnquiry("form_accepted", `form-${++attempt}`);
       status.textContent =
         "Your enquiry was accepted by the form service. Thank you for getting in touch.";
     } catch {
       status.textContent =
         "Your enquiry could not be confirmed. Your text is still here. Please try again or email us directly.";
     } finally {
+      submitting = false;
       button.disabled = false;
     }
   });

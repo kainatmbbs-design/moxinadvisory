@@ -1,21 +1,8 @@
 import type { APIRoute } from "astro";
-import { site, services } from "../config";
-import { insights } from "../data/insights";
+import { site } from "../config";
+import { indexablePaths } from "../data/site-paths";
 export const GET: APIRoute = () => {
-  const paths = [
-    "/",
-    "/services/",
-    "/pricing/",
-    "/who-we-help/",
-    "/about/",
-    "/contact/",
-    "/privacy/",
-    "/areas-we-serve/",
-    "/my-money/",
-    "/insights/",
-    ...insights.map(article=>`/insights/${article.slug}/`),
-    ...services.map((s) => `/services/${s.slug}/`),
-  ];
+  const paths = indexablePaths;
   const escape = (s: string) =>
     s
       .replaceAll("&", "&amp;")

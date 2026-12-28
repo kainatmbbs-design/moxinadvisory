@@ -1,0 +1,19 @@
+{
+  "measurement_id": "G-XS4043F1BR",
+  "pages_checked": 31,
+  "before_consent": "no Google loader or visitor identifier",
+  "reject_persists": "passed",
+  "accept": "one loader and one pageview",
+  "sandbox": "parent DOM/storage blocked; referrer empty",
+  "traffic_sources": "known source/medium labels only; persistence passed",
+  "contact_form": "failed response no lead; accepted response one generate_lead; unchanged resubmission prevented",
+  "email_drafts": "intent only, not success",
+  "telephone_whatsapp_consultation_store": "one event each under repeated click test",
+  "booking": "requests only; no booking provider exists",
+  "pii_financial_query_filter": "passed",
+  "withdrawal_expiry_cross_tab": "passed",
+  "mobile_overflow": "none",
+  "a11y_violations": [],
+  "javascript_errors": [],
+  "google_delivery": "Google script mocked; no test hits sent. Actual account receipt requires GA4 Realtime check."
+}

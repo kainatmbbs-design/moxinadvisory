@@ -1,0 +1,51 @@
+---
+// A sandboxed, empty analytics document. No parent DOM access and no inbound referrer.
+// Not a landing page: deliberately excluded from navigation and the sitemap.
+import { analyticsPaths } from "../data/site-paths";
+import { sources, media, eventMethods } from "../lib/analytics-policy";
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="robots" content="noindex, nofollow" /><meta name="referrer" content="no-referrer" /><title>Analytics transport</title></head><body>
+<script is:inline define:vars={{analyticsPaths,sources,media,eventMethods}}>
+  let initialised = false;
+  const ga = window;
+  window.addEventListener("message", event => {
+    if (initialised || event.source !== window.parent || window.parent === window || !event.ports[0]) return;
+    const origin = new URL(event.origin);
+    if (!["moxinadvisory.com", "www.moxinadvisory.com", "localhost", "127.0.0.1"].includes(origin.hostname)) return;
+    const config = event.data;
+    if (!config || config.type !== "msa-analytics-init" || !/^G-[A-Z0-9]+$/.test(config.id) || !/^\d+\.\d+$/.test(config.clientId) || !analyticsPaths.includes(config.path)) return;
+    if (!Number.isSafeInteger(config.sessionId) || config.sessionId < 1 || !Number.isSafeInteger(config.sessionNumber) || config.sessionNumber < 1 || !sources.includes(config.source) || !media.includes(config.medium)) return;
+    initialised = true;
+    const port = event.ports[0];
+    // Derive canonical location from the allowed host and a build-time route list.
+    const location = `https://moxinadvisory.com${config.path}`;
+    const label = config.path === "/" ? "Home" : config.path.split("/").filter(Boolean).join(" / ").replaceAll("-", " ");
+    const pageTitle = `${label} | Moxin Sterling Advisory`;
+    ga.dataLayer = [];
+    ga.gtag = function () { ga.dataLayer.push(arguments); };
+    ga.gtag("consent", "default", {analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+    ga.gtag("js", new Date());
+    ga.gtag("config", config.id, {client_id:config.clientId,client_storage:"none",send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location,page_referrer:"",page_title:pageTitle,ignore_referrer:true,session_id:config.sessionId,session_number:config.sessionNumber,campaign_source:config.source === "direct" ? "(direct)" : config.source,campaign_medium:config.medium === "none" ? "(none)" : config.medium});
+    const seen = new Set();
+    port.onmessage = message => {
+      const data = message.data;
+      if (!data || !Number.isSafeInteger(data.sequence) || data.sequence < 1 || seen.has(data.sequence)) return;
+      if (data.name !== "page_view" && data.name !== "user_engagement" && !Object.hasOwn(eventMethods, data.name)) return;
+      if (!Number.isSafeInteger(data.sessionId) || data.sessionId < 1 || !Number.isSafeInteger(data.sessionNumber) || data.sessionNumber < 1) return;
+      if (!sources.includes(data.source) || !media.includes(data.medium)) return;
+      if (Object.hasOwn(eventMethods, data.name) && !eventMethods[data.name].includes(data.method)) return;
+      if (data.name === "page_view" && [...seen].length > 0) return;
+      seen.add(data.sequence);
+      const safe = {page_location:location,page_referrer:"",page_title:pageTitle,session_id:data.sessionId,session_number:data.sessionNumber,campaign_source:data.source === "direct" ? "(direct)" : data.source,campaign_medium:data.medium === "none" ? "(none)" : data.medium,engagement_time_msec:Math.min(1800000, Math.max(1, Number(data.engagementMs) || 1))};
+      if (Object.hasOwn(eventMethods, data.name)) safe.method = data.method;
+      ga.gtag("set", {session_id:safe.session_id,session_number:safe.session_number,campaign_source:safe.campaign_source,campaign_medium:safe.campaign_medium});
+      ga.gtag("event", data.name, safe);
+    };
+    const script = document.createElement("script");
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${config.id}`;
+    script.async = true;
+    script.referrerPolicy = "no-referrer";
+    document.head.append(script);
+    port.postMessage({type:"msa-analytics-ready"});
+  });
+</script></body></html>

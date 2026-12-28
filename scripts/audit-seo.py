@@ -26,7 +26,9 @@ class Page(HTMLParser):
  def handle_data(self,data):
   if self.in_title:self.title+=data
   if self.in_json:self.buf+=data
-pages={('/'+str(f.relative_to(DIST)).replace('index.html','')):Page(f.read_text()) for f in DIST.rglob('*.html')}
+frame=Page((DIST/'analytics-frame/index.html').read_text())
+assert 'noindex' in frame.meta.get('robots',''), 'Analytics transport must be noindex'
+pages={('/'+str(f.relative_to(DIST)).replace('index.html','')):Page(f.read_text()) for f in DIST.rglob('*.html') if f.relative_to(DIST).as_posix() != 'analytics-frame/index.html'}
 errors=[];warnings=[];seen_titles={};seen_descriptions={};indexable=[];links=0
 for path,page in pages.items():
  def check(condition,message):
@@ -64,7 +66,8 @@ robots=(DIST/'robots.txt').read_text()
 if 'Allow: /' not in robots or ORIGIN+'/sitemap.xml' not in robots:errors.append('production robots policy invalid')
 for path in ['/404.html','/my-money-privacy/']:
  if 'noindex' not in pages[path].meta.get('robots',''):errors.append(path+' must remain noindex')
-if any('gtag/js' in f.read_text() for f in DIST.rglob('*.html')):errors.append('Unexpected analytics loader in production HTML without GA4 ID')
+if any('googletagmanager.com/gtag/js' in f.read_text() for f in DIST.rglob('*.html') if f.relative_to(DIST).as_posix() != 'analytics-frame/index.html'):errors.append('Google loader must be isolated in the analytics transport')
+if any(ORIGIN+'/analytics-frame/' == url for url in urls):errors.append('Analytics transport must not be in sitemap')
 report={'pages':len(pages),'indexable_pages':len(indexable),'local_links_checked':links,'sitemap_urls':len(urls),'errors':errors,'advisories':warnings,'scope':'Generated production output; not a live Google indexing or external link check'}
 (ROOT/'docs/seo/technical-validation.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2));raise SystemExit(bool(errors))

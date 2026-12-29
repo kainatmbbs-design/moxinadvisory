@@ -1,6 +1,6 @@
 # Seven priority Insights articles: implementation report
 
-Prepared 29 December 2026. Publication evidence is recorded in DEPLOYMENT.md. The pages use the existing premium navy, gold and white design and the active GA4 consent integration.
+Published 29 December 2026. GitHub Pages confirmed success for publishing commit 2337e18 (43 seconds); evidence is recorded in DEPLOYMENT.md. The pages use the existing premium navy, gold and white design and the active GA4 consent integration.
 
 ## Article and keyword map
 

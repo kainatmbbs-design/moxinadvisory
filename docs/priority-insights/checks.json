@@ -1,0 +1,17 @@
+{
+  "article_count": 7,
+  "body_word_count_range": [
+    1272,
+    1752
+  ],
+  "total_article_body_words": 9689,
+  "type_check": "zero diagnostics",
+  "unit_test_files": 7,
+  "website_pages": 36,
+  "local_links": 1225,
+  "indexable_sitemap_urls": 34,
+  "production_files_hash_compared": 65,
+  "analytics_bundle_bytes": 6180,
+  "tax_source_verification": "outstanding: current public-web access blocked",
+  "credential_verification": "outstanding: awarding bodies and register evidence required"
+}

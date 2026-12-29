@@ -1,0 +1,10 @@
+{
+  "article_url": "https://moxinadvisory.com/insights/self-assessment-tax-returns-from-99/",
+  "source_commit": "15787c94b2cccd6bc63878f68e0d752326658e67",
+  "publishing_commit": "2a8bdb66e04f6569e9bca3bfb8b254c857fd0ef3",
+  "previous_publishing_commit": "84d3867f9a69fa6d2e97a820c752c1b0a90635ed",
+  "run_url": "https://github.com/kainatmbbs-design/moxinadvisory/actions/runs/52533741684",
+  "status": "Success",
+  "duration": "34s",
+  "current_govuk_verification": "Incomplete: direct source retrieval blocked by CONNECT 403; official references linked and limitation disclosed."
+}

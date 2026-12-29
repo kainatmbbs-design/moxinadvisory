@@ -1,8 +1,9 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import { insights } from "../../data/insights";
+import { insightCategories } from "../../data/priority-insights";
 ---
 <Layout title="Small Business Accounting & Tax Guides" description="Practical UK guides to Self Assessment records, restaurant profit, cash flow and Making Tax Digital preparation. Explore useful checklists and official guidance.">
-  <section class="page-hero container"><p class="eyebrow">BUSINESS INSIGHTS</p><h1>Clear starting points for better financial conversations.</h1><p class="lead">Useful explanations for small businesses and self-employed people. Tax information is general; check current official guidance and obtain advice for your circumstances.</p></section>
-  <section class="section container"><div class="service-list">{insights.map(article=><a class="service-item" href={`/insights/${article.slug}/`}><div><h2>{article.title}</h2><p>{article.description}</p></div><span aria-hidden="true">→</span></a>)}</div></section>
+  <section class="page-hero container"><p class="eyebrow">BUSINESS INSIGHTS</p><h1>Clear starting points for better financial conversations.</h1><p class="lead">Practical guides to taxation, bookkeeping, hospitality accounting and business advisory. Find the question that matters to your business, then explore the relevant support.</p><p class="contact-note">Tax information is general. Check current official guidance and obtain advice for your circumstances.</p><nav class="insight-categories" aria-label="Insight categories">{insightCategories.map(category=><a href={`#${category.id}`}>{category.label}<span>{insights.filter(article=>article.category===category.id).length}</span></a>)}</nav></section>
+  {insightCategories.map(category=><section class="section container insight-category" id={category.id} aria-labelledby={`heading-${category.id}`}><div class="section-head"><div><p class="eyebrow">EXPLORE THE GUIDES</p><h2 id={`heading-${category.id}`}>{category.label}</h2></div><p>{category.description}</p></div><div class="insight-grid">{insights.filter(article=>article.category===category.id).map(article=><a class="insight-card" href={`/insights/${article.slug}/`}><h3>{article.title}</h3><p>{article.description}</p><span class="text-link">Read the guide <span aria-hidden="true">→</span></span></a>)}</div></section>)}
 </Layout>

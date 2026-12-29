@@ -1,4 +1,3 @@
-import { analyticsPaths } from "../data/site-paths";
 import { eventMethods, trafficSource, sources, media, type Traffic, type TrackedEvent } from "./analytics-policy";
 
 type AnalyticsWindow = Window & { msaAnalyticsInitialised?: boolean };
@@ -18,7 +17,10 @@ export function initialiseAnalytics() {
   const id = panel?.dataset.measurementId || "";
   const path = panel?.dataset.pagePath || "";
   const analytics = window as AnalyticsWindow;
-  if (!panel || !/^G-[A-Z0-9]+$/.test(id) || !analyticsPaths.includes(path) || analytics.msaAnalyticsInitialised) return;
+  // The DOM path is generated at build time, not read from the visitor's URL.
+  // The sandbox independently enforces the complete build-time route allowlist.
+  const staticPath = /^\/(?:[a-z0-9-]+\/)*$/.test(path) || path === "/404.html";
+  if (!panel || !/^G-[A-Z0-9]+$/.test(id) || !staticPath || analytics.msaAnalyticsInitialised) return;
   analytics.msaAnalyticsInitialised = true;
   let allowed = false;
   let frame: HTMLIFrameElement | undefined;

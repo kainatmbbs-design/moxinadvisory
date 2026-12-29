@@ -1,0 +1,82 @@
+{
+  "articles": [
+    {
+      "url": "https://moxinadvisory.com/insights/self-assessment-records-checklist/",
+      "keyword": "Self Assessment deadline 2027",
+      "words": 1348,
+      "faqs": 6,
+      "ga4": "one consented page_view, Google loader mocked"
+    },
+    {
+      "url": "https://moxinadvisory.com/insights/self-employed-allowable-expenses-uk/",
+      "keyword": "Self-employed allowable expenses UK",
+      "words": 1752,
+      "faqs": 5,
+      "ga4": "one consented page_view, Google loader mocked"
+    },
+    {
+      "url": "https://moxinadvisory.com/insights/making-tax-digital-records-software/",
+      "keyword": "Making Tax Digital 2027",
+      "words": 1318,
+      "faqs": 6,
+      "ga4": "one consented page_view, Google loader mocked"
+    },
+    {
+      "url": "https://moxinadvisory.com/insights/small-business-accountant-fees-2027/",
+      "keyword": "Small business accountant fees UK",
+      "words": 1272,
+      "faqs": 6,
+      "ga4": "one consented page_view, Google loader mocked"
+    },
+    {
+      "url": "https://moxinadvisory.com/insights/restaurant-profit-margin-sales-cash/",
+      "keyword": "Restaurant accounting services UK",
+      "words": 1338,
+      "faqs": 6,
+      "ga4": "one consented page_view, Google loader mocked"
+    },
+    {
+      "url": "https://moxinadvisory.com/insights/accountant-bangor-anglesey-north-wales/",
+      "keyword": "Accountants in Bangor Gwynedd",
+      "words": 1289,
+      "faqs": 6,
+      "ga4": "one consented page_view, Google loader mocked"
+    },
+    {
+      "url": "https://moxinadvisory.com/insights/monthly-financial-health-reports/",
+      "keyword": "Monthly financial reporting for small businesses UK",
+      "words": 1372,
+      "faqs": 6,
+      "ga4": "one consented page_view, Google loader mocked"
+    }
+  ],
+  "categories": 4,
+  "catalogue_articles": 9,
+  "widths": [
+    375,
+    768,
+    1440
+  ],
+  "fictional_financial_arithmetic": "independent checks passed",
+  "expense_categories": 25,
+  "all_enquiry_prefills": "passed",
+  "robots_search_agents": "allowed",
+  "analytics_bundle": "under 15 KB; no article prose",
+  "accessibility": [
+    {
+      "path": "/insights/",
+      "violations": []
+    },
+    {
+      "path": "/insights/self-employed-allowable-expenses-uk/",
+      "violations": []
+    },
+    {
+      "path": "/insights/monthly-financial-health-reports/",
+      "violations": []
+    }
+  ],
+  "javascript_errors": [],
+  "tax_sources": "current GOV.UK retrieval blocked; not independently reverified",
+  "credentials": "CPA/ACA not published; body/register evidence unavailable"
+}

@@ -1,12 +1,16 @@
 import { selfAssessmentFeesArticle } from "./self-assessment-fees-article";
+import { priorityArticles } from "./priority-insights";
+export type InsightCategory = "taxation" | "bookkeeping" | "hospitality-accounting" | "business-advisory";
 export interface InsightArticle {
   slug: string; title: string; seoTitle?: string; description: string; intro: string;
   summary?: string; datePublished?: string; commercial?: boolean;
-  sections: {heading: string; paragraphs: string[]; items: string[]; comparison?: {caption: string; headers: string[]; rows: string[][]}}[];
+  dateModified?: string; category?: InsightCategory; primaryKeyword?: string; priority?: boolean; showApp?: boolean;
+  cta?: {label: string; service: string};
+  sections: {heading: string; paragraphs: string[]; items: string[]; entries?: {label:string;text:string}[]; comparison?: {caption: string; headers: string[]; rows: string[][]; numeric?: boolean; highlightRows?: string[]}}[];
   faqs?: [string,string][];
   links: string[][]; sources: string[][];
 }
-export const insights: InsightArticle[] = [
+const existingInsights: InsightArticle[] = [
   selfAssessmentFeesArticle,
   {
     slug: "self-assessment-records-checklist", title: "Self Assessment records checklist for 2025/26",
@@ -49,4 +53,9 @@ export const insights: InsightArticle[] = [
       {heading:"Keep the professional scope explicit",paragraphs:["Bookkeeping, VAT return submission and personal tax reporting are different services. Your quote should identify which tasks are included, any software costs and the work required to put historical records in order.","My Money is an Android personal finance app for offline expense tracking and budgeting without bank connections. It is not presented as MTD-compatible software."],items:[]},
     ],links:[["Bookkeeping support","/services/bookkeeping/"],["VAT return services","/services/vat/"],["Self Assessment support","/services/self-assessment/"]],sources:[["GOV.UK: Making Tax Digital for Income Tax","https://www.gov.uk/government/collections/making-tax-digital-for-income-tax"],["GOV.UK: Making Tax Digital for VAT","https://www.gov.uk/vat-record-keeping/making-tax-digital-for-vat"]],
   },
+];
+// Improve the three established guides in place. No replacement URL or duplicate page.
+export const insights: InsightArticle[] = [
+  ...priorityArticles,
+  ...existingInsights.filter(article=>!priorityArticles.some(priority=>priority.slug===article.slug)).map(article=>({...article,category:article.slug==='self-assessment-tax-returns-from-99' ? 'taxation' as const : 'business-advisory' as const,datePublished:article.datePublished || '2026-12-28'})),
 ];

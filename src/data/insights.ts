@@ -1,4 +1,13 @@
-export const insights = [
+import { selfAssessmentFeesArticle } from "./self-assessment-fees-article";
+export interface InsightArticle {
+  slug: string; title: string; seoTitle?: string; description: string; intro: string;
+  summary?: string; datePublished?: string; commercial?: boolean;
+  sections: {heading: string; paragraphs: string[]; items: string[]; comparison?: {caption: string; headers: string[]; rows: string[][]}}[];
+  faqs?: [string,string][];
+  links: string[][]; sources: string[][];
+}
+export const insights: InsightArticle[] = [
+  selfAssessmentFeesArticle,
   {
     slug: "self-assessment-records-checklist", title: "Self Assessment records checklist for 2025/26",
     description: "Prepare income and expense records for your 2025/26 Self Assessment return. A practical checklist for self-employed people and landlords, with official HMRC links.",
@@ -7,7 +16,7 @@ export const insights = [
       {heading:"Start with the tax year and your income sources",paragraphs:["The 2025/26 tax year runs from 6 April 2025 to 5 April 2026. Gather records for each relevant source, rather than sending only a total received into one bank account.","Your records may include self-employed sales, platform earnings, employment documents, pensions, rental statements and other reportable income. Tell your adviser about changes during the year and any HMRC notices."],items:["Group sales invoices and earnings statements by source.","Keep evidence of fees, refunds and adjustments alongside income records.","Locate previous return information and outstanding HMRC correspondence."]},
       {heading:"Keep expenses and supporting evidence together",paragraphs:["A bank entry identifies a payment but does not always explain its purpose. Retain the invoice or receipt and a note where the business purpose is not obvious.","Mixed personal and business use needs an appropriate allocation. Property income has its own rules. Do not assume every purchase, mortgage payment or vehicle cost can be deducted in full."],items:["Organise receipts and recurring business costs.","Identify private spending and mixed-use items.","Flag missing records and questions before preparation starts."]},
       {heading:"Agree the process before sharing sensitive records",paragraphs:["Use the initial enquiry to describe your needs. Do not include your UTR, National Insurance number, bank password or identity documents. After engagement, agree secure record sharing and authorisation.","The standard online filing deadline for 2025/26 is 31 January 2027. Check your own HMRC notice for any different deadline and allow time for review and approval. Filing and paying are separate tasks; check what you owe and when."],items:[]},
-    ], links:[["Self Assessment returns from £99","/services/self-assessment/"],["Sole trader accounting","/services/sole-trader-accounting/"]],
+    ], links:[["Self Assessment returns from £99","/services/self-assessment/"],["What a £99 return includes","/insights/self-assessment-tax-returns-from-99/"],["Sole trader accounting","/services/sole-trader-accounting/"]],
     sources:[["GOV.UK: Self Assessment deadlines","https://www.gov.uk/self-assessment-tax-returns/deadlines"],["GOV.UK: records you must keep","https://www.gov.uk/self-assessment-tax-returns/records-you-must-keep"],["GOV.UK: self-employed expenses","https://www.gov.uk/expenses-if-youre-self-employed"]],
   },
   {

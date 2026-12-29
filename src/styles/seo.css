@@ -20,6 +20,13 @@
 .seo-article h3 { margin-top:28px; }
 .seo-article table { width:100%; border-collapse:collapse; }
 .seo-article td,.seo-article th { padding:14px; border:1px solid var(--border); text-align:left; }
+.article-answer { padding:28px; background:#f7f3eb; border-left:4px solid var(--teal); }
+.article-answer h2 { margin-top:0; }
+.article-answer p { margin-bottom:0; }
+.article-table { overflow-x:auto; margin-block:24px; }
+.article-table table { min-width:560px; font-size:14px; }
+.article-table caption { text-align:left; padding-bottom:12px; font-weight:600; color:var(--navy); }
+.article-table th { background:#eef3f5; }
 .analytics-panel { position:fixed; bottom:20px; left:20px; max-width:490px; width:calc(100% - 40px); z-index:100; background:white; border:1px solid var(--border); box-shadow:0 6px 30px #08233f26; padding:24px; border-radius:4px; }
 .analytics-panel[hidden] { display:none; }
 .analytics-panel p { font-size:13px; margin-bottom:14px; }
